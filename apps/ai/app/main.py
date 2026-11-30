@@ -13,7 +13,16 @@ def create_app() -> FastAPI:
     settings = get_settings()  # raises on invalid config, so the process fails at startup
     # JSON lines with trace and tenant ids, PII redacted, for our loggers and the libraries' (T7.2).
     configure_logging(settings.log_level)
-    app = FastAPI(title="Invoice Intelligence AI", version="0.1.0")
+    # Production serves no interactive docs or schema (Phát sinh T7.4): the service is reached
+    # only from inside the compose network, and a process already there gets no free API map.
+    docs = settings.env != "production"
+    app = FastAPI(
+        title="Invoice Intelligence AI",
+        version="0.1.0",
+        docs_url="/docs" if docs else None,
+        redoc_url="/redoc" if docs else None,
+        openapi_url="/openapi.json" if docs else None,
+    )
     app.state.settings = settings
     app.add_exception_handler(ServiceAuthError, service_auth_error_handler)
 
