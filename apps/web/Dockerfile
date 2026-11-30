@@ -1,11 +1,13 @@
 # syntax=docker/dockerfile:1
 # Next.js web server (BFF) from the standalone build. Build context = repository root:
 #   docker build -f apps/web/Dockerfile .
-# Built natively on the arm64 demo VM (T4.7); CI multi-arch builds come in T7.5.
+# CI builds it for linux/amd64 and linux/arm64 and pushes it to GHCR (.github/workflows/deploy.yml).
+# Base image pinned by digest (multi-arch index), bumped by Dependabot; pnpm pinned by hash in
+# package.json (packageManager), which corepack checks.
 # Note: next/font/google downloads the font during the build, so the build needs internet
 # (Phát sinh T3.9/T4.1: switch to next/font/local in T7.4).
 
-FROM node:24.21.0-bookworm-slim AS build
+FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS build
 RUN corepack enable
 WORKDIR /repo
 ENV NEXT_TELEMETRY_DISABLED=1 NEXT_OUTPUT_STANDALONE=1
@@ -19,7 +21,7 @@ COPY packages/telemetry packages/telemetry
 COPY apps/web apps/web
 RUN pnpm --filter contracts --filter telemetry build && pnpm --filter web build
 
-FROM node:24.21.0-bookworm-slim AS runtime
+FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS runtime
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 WORKDIR /app
 # server.js plus only the node_modules Next traced. Static assets are not part of standalone.

@@ -1,5 +1,7 @@
 # Public read-only demo on one Oracle Always Free A1 VM (T4.7, ADR 0010, ADR 0018).
-# Run from this directory with the server's env file next to it (infra/prod/README.md):
+# Run from this directory with the server's env file next to it (infra/prod/README.md).
+# On the server, infra/prod/scripts/deploy.sh starts it with the images CI pushed to GHCR
+# (IMAGE_TAG=sha-<commit>, T7.5); a local build still works and tags them `local`:
 #   docker compose -f compose.prod.yaml up -d --build --wait
 # Every secret is required (${VAR:?}): a forgotten value stops compose instead of falling back to
 # a dev default. Images are pinned to the versions the dev stack runs (Phát sinh T0.6).
@@ -65,7 +67,7 @@ services:
     build:
       context: ../..
       dockerfile: apps/web/Dockerfile
-    image: invoice-demo/web:local
+    image: ${IMAGE_REGISTRY:-ghcr.io/conghau113/invoice-intelligence-platform}/web:${IMAGE_TAG:-local}
     restart: unless-stopped
     environment:
       NEXTAUTH_URL: https://${DEMO_HOST:?}
@@ -77,6 +79,10 @@ services:
       DEMO_READ_ONLY: 'true'
       # Caddy overwrites X-Forwarded-For with the real client address, so it may be passed on.
       TRUST_FORWARDED_FOR: 'true'
+      # Traces to Grafana Cloud (T7.1), off when empty. Only web is on the edge network; api,
+      # worker and ai sit on `backend` (no internet route), so they cannot export (Phát sinh T7.5).
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
     healthcheck:
       test:
         [
@@ -102,7 +108,7 @@ services:
     build:
       context: ../..
       dockerfile: apps/api/Dockerfile
-    image: invoice-demo/api:local
+    image: ${IMAGE_REGISTRY:-ghcr.io/conghau113/invoice-intelligence-platform}/api:${IMAGE_TAG:-local}
     restart: unless-stopped
     environment: *api-env
     volumes:
@@ -132,8 +138,7 @@ services:
 
   worker:
     logging: *logging
-    image: invoice-demo/api:local
-    pull_policy: never
+    image: ${IMAGE_REGISTRY:-ghcr.io/conghau113/invoice-intelligence-platform}/api:${IMAGE_TAG:-local}
     restart: unless-stopped
     command: ['node', 'dist/worker.js']
     environment: *api-env
@@ -148,7 +153,7 @@ services:
     logging: *logging
     build:
       context: ../../apps/ai
-    image: invoice-demo/ai:local
+    image: ${IMAGE_REGISTRY:-ghcr.io/conghau113/invoice-intelligence-platform}/ai:${IMAGE_TAG:-local}
     restart: unless-stopped
     environment:
       ENV: production
@@ -173,9 +178,9 @@ services:
   # own before the app starts). Exits 0; api and worker wait for it.
   migrate:
     logging: *logging
-    # Same image as api (built by the api service; never pulled from a registry).
-    image: invoice-demo/api:local
-    pull_policy: never
+    # Same image as api. deploy.sh runs it on its own (`compose run --rm migrate`) before the
+    # new app starts; `up` runs it again, which finds nothing to apply.
+    image: ${IMAGE_REGISTRY:-ghcr.io/conghau113/invoice-intelligence-platform}/api:${IMAGE_TAG:-local}
     restart: 'no'
     command: ['sh', '-c', 'node dist/db/migrate.js && node dist/db/seed.js']
     environment:
@@ -190,8 +195,7 @@ services:
   # empty database and the file volume.
   #   docker compose -f compose.prod.yaml --profile tools run --rm demo-import
   demo-import:
-    image: invoice-demo/api:local
-    pull_policy: never
+    image: ${IMAGE_REGISTRY:-ghcr.io/conghau113/invoice-intelligence-platform}/api:${IMAGE_TAG:-local}
     profiles: [tools]
     restart: 'no'
     command: ['node', 'scripts/demo-snapshot.mjs', 'import', '/snapshot']

@@ -1,0 +1,4 @@
+DO $$ BEGIN
+  PERFORM 1;
+END $$;
+ALTER TABLE "a" RENAME COLUMN "x" TO "y";

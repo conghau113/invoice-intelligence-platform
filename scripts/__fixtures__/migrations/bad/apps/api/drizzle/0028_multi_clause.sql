@@ -1,0 +1,1 @@
+ALTER TABLE "a" ADD COLUMN "b" text DEFAULT 'x', ADD COLUMN "n" integer NOT NULL;

@@ -1,0 +1,1 @@
+CREATE OR REPLACE VIEW "current_x" AS SELECT 1;

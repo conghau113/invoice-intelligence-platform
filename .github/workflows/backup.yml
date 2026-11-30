@@ -1,0 +1,77 @@
+# Daily backup of the demo and the idle check (T7.5, runbook docs/setup/ORACLE.md §8-9).
+# The server encrypts the backup with age to the public key in infra/prod/backup/recipients.txt
+# and sends only the ciphertext over SSH; this job stores it as an asset of one pre-release,
+# `db-backups`, keeping the 14 newest (RPO 24 h, NFR-14). The data is synthetic.
+#
+# Why pulled from here and not pushed from the server: the server would need a long-lived token
+# that can write releases; here the write token is this run's GITHUB_TOKEN, gone after the job.
+# A red run is the alert: GitHub emails the owner when a scheduled run fails.
+#
+# Runs only once the repository variable DEPLOY_HOST is set (no VM yet, T4.7).
+name: Backup
+
+on:
+  schedule:
+    - cron: '17 19 * * *' # 02:17 in Vietnam, out of demo hours
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    if: vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-24.04
+    environment: production
+    permissions:
+      contents: write # release assets
+    env:
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER || 'deploy' }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE: db-backups
+      KEEP: 14
+    steps:
+      - name: SSH key and pinned host key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          echo "SSH=ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 $DEPLOY_USER@$DEPLOY_HOST" >> "$GITHUB_ENV"
+
+      - name: Backup (encrypted on the server)
+        id: backup
+        run: |
+          name="invoice-$(date -u +%Y%m%dT%H%MZ).tar.gz.age"
+          $SSH backup > "$name"
+          # Never upload something that is not age ciphertext (a plaintext dump must not land on
+          # a public release if the server side ever changes).
+          test "$(head -c 21 "$name")" = 'age-encryption.org/v1'
+          ls -l "$name"
+          echo "file=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Upload to the db-backups pre-release, keep the newest ${{ env.KEEP }}
+        env:
+          FILE: ${{ steps.backup.outputs.file }}
+        run: |
+          gh release view "$RELEASE" > /dev/null 2>&1 ||
+            gh release create "$RELEASE" --prerelease --title 'Demo database backups' \
+              --notes 'Daily age-encrypted backups of the synthetic demo data (T7.5). Restore: docs/setup/ORACLE.md.'
+          gh release upload "$RELEASE" "$FILE"
+          gh release view "$RELEASE" --json assets --jq '.assets[].name' | sort -r |
+            tail -n +"$((KEEP + 1))" | while read -r old; do
+              gh release delete-asset "$RELEASE" "$old" --yes
+            done
+
+      - name: Idle check (RAM must stay above 22%)
+        if: always()
+        run: $SSH idle-check

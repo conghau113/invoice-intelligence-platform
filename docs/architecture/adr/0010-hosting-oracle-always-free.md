@@ -33,3 +33,6 @@ Oracle changes Always Free terms, reclaims the VM repeatedly, or the owner appro
 
 ## Update 2026-11-10 (T4.7)
 Oracle Free Tier sign-up was refused twice ("an error occurred while creating your account") although the card verified; no reason is given. The owner decided not to deploy a public demo for now: the production stack (`infra/prod/`) runs locally when needed, and the hosting choice is made again in T7.5 (Oracle if sign-up succeeds, otherwise a paid VPS through a new ADR). This decision stays Accepted for Oracle; no alternative is adopted yet.
+
+## Update 2026-11-29 (T7.5)
+Still no VM; the owner chose to make delivery ready and rehearse it locally rather than pick another host. CI builds the images for amd64 and arm64 on native GitHub runners (free for public repositories) and pushes them to GHCR; the deploy and backup jobs run once the repository variable `DEPLOY_HOST` names a machine. Runbook: `docs/setup/ORACLE.md`. The decision stays Accepted for Oracle; nothing in the delivery path is Oracle-specific apart from the idle-reclaim check, so any Ubuntu VM with Docker would do if the hosting choice changes.

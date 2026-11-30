@@ -327,3 +327,35 @@ for (const [name, expected, damage] of damages) {
     assert.match(checkEval(dataset).join('\n'), expected);
   });
 }
+
+test('check-migrations: additive migrations, old ones and a marked contract step pass', () => {
+  assert.equal(gate('check-migrations.mjs', 'migrations', 'ok').code, 0);
+  assert.equal(gate('check-migrations.mjs', 'migrations', 'marked').code, 0);
+});
+
+test('check-migrations (negative): each breaking change and an empty marker exit 1', () => {
+  const r = gate('check-migrations.mjs', 'migrations', 'bad');
+  assert.equal(r.code, 1);
+  for (const [file, rule] of [
+    ['0019_rename.sql', 'RENAME'],
+    ['0020_not_null.sql', 'SET NOT NULL'],
+    ['0021_add_required.sql', 'ADD COLUMN ... NOT NULL without DEFAULT'],
+    ['0022_type.sql', 'ALTER COLUMN ... TYPE'],
+    ['0023_drop_table.sql', 'DROP TABLE'],
+    ['0024_empty_marker.sql', 'DROP COLUMN'],
+    ['0025_view.sql', 'CREATE OR REPLACE VIEW'],
+    ['0026_policy.sql', 'ALTER/DROP POLICY'],
+    ['0027_constraint.sql', 'ADD CONSTRAINT'],
+    // A DEFAULT on one ADD COLUMN does not excuse the NOT NULL of the other.
+    ['0028_multi_clause.sql', 'ADD COLUMN ... NOT NULL without DEFAULT'],
+    // The `;` inside the DO body does not hide the statement after it.
+    ['0029_after_do_block.sql', 'RENAME (statement 2)'],
+    // The marker covers the statement it precedes, not the next one.
+    ['0030_marker_scope.sql', 'DROP COLUMN (statement 2)'],
+    ['0031_revoke.sql', 'REVOKE'],
+    ['0032_delete.sql', 'DELETE/TRUNCATE'],
+    ['0033_rls_existing.sql', 'ROW LEVEL SECURITY on an existing table'],
+  ])
+    assert.ok(r.out.includes(`${file}: ${rule}`), `${file} should fail with ${rule}:\n${r.out}`);
+  assert.doesNotMatch(r.out, /0030_marker_scope\.sql: DROP COLUMN \(statement 1\)/);
+});

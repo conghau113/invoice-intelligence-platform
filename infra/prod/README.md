@@ -1,6 +1,6 @@
-# infra/prod: demo public chỉ-xem (T4.7)
+# infra/prod: demo public chỉ-xem (T4.7, T7.5)
 
-Một VM Oracle Always Free A1 (arm64) chạy toàn bộ stack bằng Docker Compose sau Caddy (ADR 0010), ở chế độ `DEMO_READ_ONLY=true` (ADR 0018). Dựng máy từ đầu: `docs/setup/ORACLE.md`.
+Một VM Oracle Always Free A1 (arm64) chạy toàn bộ stack bằng Docker Compose sau Caddy (ADR 0010), ở chế độ `DEMO_READ_ONLY=true` (ADR 0018). Image do CI build cho amd64 + arm64 và đẩy lên GHCR; push main thì tự deploy qua SSH (T7.5). Runbook (dựng máy, deploy, rollback, backup, khôi phục): `docs/setup/ORACLE.md`.
 
 | File | Vai trò |
 |---|---|
@@ -10,6 +10,12 @@ Một VM Oracle Always Free A1 (arm64) chạy toàn bộ stack bằng Docker Com
 | `keycloak/realm-invoice.json` | Realm production, **sinh ra** từ realm dev bằng `keycloak/build-realm.mjs` (không sửa tay; `pnpm check:prod-realm` bắt lệch) |
 | `scripts/demo-snapshot.mjs` | Export dữ liệu đã xử lý trên máy dev, import vào server |
 | `compose.rehearsal.yaml` | Chỉ dùng khi diễn tập trên laptop |
+| `scripts/deploy.sh` | Deploy một commit của main (migration trước, AI trước API, tự quay về bản cũ nếu không healthy), rollback, status |
+| `scripts/ssh-gate.sh` | Forced command của khoá CI: chỉ cho vài lệnh cố định |
+| `scripts/idle-check.sh` | Kiểm RAM/CPU theo luật thu hồi máy idle của Oracle |
+| `scripts/lib.sh` | Hàm `compose` và truy vấn đếm dòng dùng chung |
+| `backup/` | `backup.sh` (mã hoá `age` trên máy), `restore.sh` (vào stack trống, kiểm từng bước), `recipients.txt` (khoá công khai) |
+| `rehearsal-vm/` | "VM" giả có sshd để diễn tập đường SSH deploy trên laptop |
 
 ## Ba lớp chặn ghi và lớp chặn LLM
 
@@ -40,10 +46,15 @@ Sinh secret bằng `openssl rand -hex 32` (hex: an toàn khi nằm trong URL k�
 | `NEXTAUTH_SECRET` | Mã hoá cookie phiên (≥ 32 ký tự) |
 | `AI_SERVICE_TOKEN` | Token worker → AI (≥ 16 ký tự) |
 | `DEMO_SNAPSHOT_DIR` | (tuỳ chọn) thư mục snapshot cho `demo-import`, mặc định `./snapshot` |
+| `IMAGE_TAG` | Không đặt trong file: `deploy.sh` đặt `sha-<commit>`. Build local thì mặc định `local` |
+| `IMAGE_REGISTRY` | (tuỳ chọn) mặc định `ghcr.io/conghau113/invoice-intelligence-platform`; diễn tập có thể trỏ registry local |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS` | (tuỳ chọn) trace của web lên Grafana Cloud. api/worker/ai ở mạng `backend` không ra internet nên không gửi được |
 
 Cố ý không có: `GEMINI_API_KEY`, `LLM_*`.
 
 ## Chạy
+
+Trên server dùng `scripts/deploy.sh` (image từ GHCR, `docs/setup/ORACLE.md` §5–6). Build ngay trên máy (diễn tập, hoặc khi GHCR không dùng được):
 
 ```bash
 cd infra/prod
