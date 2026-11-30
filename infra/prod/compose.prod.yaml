@@ -39,7 +39,7 @@ x-api-env: &api-env
 services:
   caddy:
     logging: *logging
-    image: caddy:2.10.2-alpine
+    image: caddy:2.11.9-alpine
     restart: unless-stopped
     ports:
       - '80:80'
@@ -236,7 +236,7 @@ services:
   # Redis 8 is used under AGPLv3, unmodified, as a separate container (docs/LEGAL.md).
   redis:
     logging: *logging
-    image: redis:8.10.2
+    image: redis:8.12.0
     restart: unless-stopped
     # AOF, fsync once a second, so a killed Redis keeps its queued jobs (T6.7,
     # docs/reports/failure-drill-v1.md); RDB snapshots alone lost every job since the last one.
@@ -255,7 +255,7 @@ services:
 
   keycloak:
     logging: *logging
-    image: quay.io/keycloak/keycloak:26.4.7
+    image: quay.io/keycloak/keycloak:26.8.2-3
     restart: unless-stopped
     # Production mode (not start-dev). The realm is imported on first start only (IGNORE_EXISTING).
     command: ['start', '--import-realm']
@@ -305,7 +305,7 @@ services:
   # COMPOSE_PROFILES=duckdns in the env file. The token stays in that file (ADR 0010).
   duckdns:
     logging: *logging
-    image: curlimages/curl:8.17.0
+    image: curlimages/curl:8.23.0
     restart: unless-stopped
     profiles: [duckdns]
     environment:
