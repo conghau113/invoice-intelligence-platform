@@ -24,6 +24,7 @@ case "$request" in
   status) exec "$here/deploy.sh" status ;;
   backup) exec "$prod/backup/backup.sh" ;;
   idle-check) exec "$here/idle-check.sh" ;;
+  *) ;; # refused below
 esac
 
 # The refused text is not echoed back: it is attacker input, and the log line stays one line.

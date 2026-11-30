@@ -24,7 +24,7 @@ set -euo pipefail
 DEPLOY_WINDOW=20
 
 main() {
-  local here
+  local here action="${1:-}"
   here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   root="$(cd "$here/../../.." && pwd)"
   PROD_DIR="$root/infra/prod"
@@ -32,7 +32,7 @@ main() {
   # shellcheck source=lib.sh
   source "$here/lib.sh"
 
-  case "${1:-}" in
+  case "$action" in
     deploy | rollback | status) ;;
     *)
       echo "usage: deploy.sh deploy <sha> | rollback | status" >&2
@@ -41,23 +41,25 @@ main() {
   esac
   mkdir -p "$state"
   # One deploy, rollback, backup or restore at a time on this machine (lib.sh).
-  [[ "$1" == status ]] || take_lock
-  case "$1" in
+  [[ "$action" == status ]] || take_lock
+  case "$action" in
     deploy) deploy "${2:-}" ;;
     rollback) rollback ;;
-    status) status ;;
+    *) status ;;
   esac
 }
 
 log() { echo "$(date -u +%FT%TZ) deploy: $*"; }
 
 checkout() {
-  git -C "$root" checkout --quiet --detach "$1"
+  local sha="$1"
+  git -C "$root" checkout --quiet --detach "$sha"
 }
 
 # Explicit `|| return 1`: called as an `if` condition, where bash ignores `set -e`.
 start_version() {
-  export IMAGE_TAG="sha-$1"
+  local sha="$1"
+  export IMAGE_TAG="sha-$sha"
   compose up -d --wait --no-deps ai || return 1
   compose up -d --wait --remove-orphans || return 1
 }
@@ -66,8 +68,9 @@ start_version() {
 # always belongs to what runs (backup.sh and status read it). Nothing to go back to on a first
 # deploy.
 back_to() {
-  [[ -z "$1" ]] && return 0
-  checkout "$1"
+  local sha="$1"
+  [[ -z "$sha" ]] && return 0
+  checkout "$sha"
 }
 
 deploy() {

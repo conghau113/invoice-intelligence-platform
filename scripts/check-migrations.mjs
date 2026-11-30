@@ -59,6 +59,27 @@ const RULES = [
   ['DELETE/TRUNCATE', (c) => c.startsWith(' DELETE FROM ') || c.startsWith(' TRUNCATE ')],
 ];
 
+// The token that starts at `i` when it is a comment, a quoted string or a dollar-quoted body:
+// where it ends, and the comment text if it is a line comment. null for any other character.
+function token(sql, i) {
+  const two = sql.slice(i, i + 2);
+  const until = (needle, from, extra) => {
+    const at = sql.indexOf(needle, from);
+    return at === -1 ? sql.length : at + extra;
+  };
+  if (two === '--') {
+    const stop = until('\n', i, 0);
+    return { end: stop, comment: sql.slice(i, stop).trim() };
+  }
+  if (two === '/*') return { end: until('*/', i + 2, 2), comment: null };
+  const ch = sql[i];
+  if (ch === "'" || ch === '"') return { end: until(ch, i + 1, 1), comment: null, keep: true };
+  if (ch !== '$') return null;
+  const tag = /^\$[A-Za-z_]*\$/.exec(sql.slice(i, i + 64));
+  if (tag === null) return null;
+  return { end: until(tag[0], i + tag[0].length, tag[0].length), comment: null, keep: true };
+}
+
 /**
  * Splits SQL into statements at `;`, except inside quotes ('...', "...") and dollar-quoted
  * bodies ($$...$$, $tag$...$tag$, as in DO blocks). Comments are taken out of the text and kept
@@ -66,56 +87,30 @@ const RULES = [
  */
 export function statements(sql) {
   const out = [];
-  let text = '';
-  let comments = [];
+  let current = { text: '', comments: [] };
   let i = 0;
-  const push = () => {
-    if (text.trim() !== '') out.push({ text, comments });
-    text = '';
-    comments = [];
-  };
   while (i < sql.length) {
-    const ch = sql[i];
-    const two = sql.slice(i, i + 2);
-    if (two === '--') {
-      const end = sql.indexOf('\n', i);
-      const stop = end === -1 ? sql.length : end;
-      comments.push(sql.slice(i, stop).trim());
-      text += ' ';
-      i = stop;
-    } else if (two === '/*') {
-      const end = sql.indexOf('*/', i + 2);
-      text += ' ';
-      i = end === -1 ? sql.length : end + 2;
-    } else if (ch === "'" || ch === '"') {
-      const end = sql.indexOf(ch, i + 1);
-      const stop = end === -1 ? sql.length : end + 1;
-      text += sql.slice(i, stop);
-      i = stop;
-    } else if (ch === '$') {
-      const tag = /^\$[A-Za-z_]*\$/.exec(sql.slice(i, i + 64));
-      if (tag === null) {
-        text += ch;
-        i += 1;
-      } else {
-        const end = sql.indexOf(tag[0], i + tag[0].length);
-        const stop = end === -1 ? sql.length : end + tag[0].length;
-        text += sql.slice(i, stop);
-        i = stop;
-      }
-    } else if (ch === ';') {
-      push();
+    const t = token(sql, i);
+    if (t !== null) {
+      if (t.comment) current.comments.push(t.comment);
+      current.text += t.keep ? sql.slice(i, t.end) : ' ';
+      i = t.end;
+    } else if (sql[i] === ';') {
+      out.push(current);
+      current = { text: '', comments: [] };
       i += 1;
     } else {
-      text += ch;
+      current.text += sql[i];
       i += 1;
     }
   }
-  push();
-  return out.map((s) => ({
-    text: ` ${s.text.replace(/\s+/g, ' ').trim().toUpperCase()} `,
-    marked: s.comments.some((c) => MARKER.test(c)),
-  }));
+  out.push(current);
+  return out
+    .filter((s) => s.text.trim() !== '')
+    .map((s) => ({
+      text: ` ${s.text.replace(/\s+/g, ' ').trim().toUpperCase()} `,
+      marked: s.comments.some((c) => MARKER.test(c)),
+    }));
 }
 
 // ALTER TABLE t ADD COLUMN a ..., ADD COLUMN b ...: each action is its own clause, so a DEFAULT
@@ -140,11 +135,11 @@ export function clauses(stmt) {
 }
 
 const NAME = String.raw`((?:"[^"]+"|[A-Z_][A-Z0-9_$]*)(?:\.(?:"[^"]+"|[A-Z_][A-Z0-9_$]*))?)`;
-const CREATED = new RegExp(String.raw`^ CREATE TABLE (?:IF NOT EXISTS )?${NAME}`);
+const CREATED = new RegExp(`^ CREATE TABLE (?:IF NOT EXISTS )?${NAME}`);
 const TARGETS = [
-  new RegExp(String.raw`^ ALTER TABLE (?:IF EXISTS )?(?:ONLY )?${NAME}`),
-  new RegExp(String.raw`^ CREATE (?:UNIQUE )?INDEX .*? ON (?:ONLY )?${NAME}`),
-  new RegExp(String.raw`^ (?:CREATE|ALTER|DROP) POLICY .*? ON ${NAME}`),
+  new RegExp(`^ ALTER TABLE (?:IF EXISTS )?(?:ONLY )?${NAME}`),
+  new RegExp(`^ CREATE (?:UNIQUE )?INDEX .*? ON (?:ONLY )?${NAME}`),
+  new RegExp(`^ (?:CREATE|ALTER|DROP) POLICY .*? ON ${NAME}`),
 ];
 const bare = (name) => name.replaceAll('"', '').replace(/^PUBLIC\./, '');
 
