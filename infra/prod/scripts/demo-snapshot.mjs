@@ -34,12 +34,16 @@ const STORAGE_KEY = new RegExp(`^tenant/(${UUID})/(${UUID})$`);
 
 /**
  * Tables in insert order (parents first) and how their rows are chosen from the selected document
- * ids ($1). `omit`: identity columns Postgres generates itself.
+ * ids ($1). `omit`: identity columns Postgres generates itself. Generated columns
+ * (`chunks.content_tsv`) are never inserted: the importer skips them and Postgres computes them.
  */
 export const TABLES = [
   { name: 'documents', where: 'id = ANY($1::uuid[])' },
   { name: 'extractions', where: 'document_id = ANY($1::uuid[])' },
   { name: 'invoices', where: 'document_id = ANY($1::uuid[])' },
+  // Q&A index (T5.2). The demo calls no model, so the embeddings travel with the snapshot instead
+  // of being computed again on the server.
+  { name: 'chunks', where: 'document_id = ANY($1::uuid[])' },
   {
     name: 'invoice_lines',
     where: 'invoice_id IN (SELECT id FROM invoices WHERE document_id = ANY($1::uuid[]))',
@@ -206,7 +210,8 @@ async function importSnapshot(dir) {
       const omit = new Set(table.omit ?? []);
       const { rows: cols } = await client.query(
         `SELECT column_name FROM information_schema.columns
-          WHERE table_schema = 'public' AND table_name = $1 ORDER BY ordinal_position`,
+          WHERE table_schema = 'public' AND table_name = $1 AND is_generated = 'NEVER'
+          ORDER BY ordinal_position`,
         [table.name],
       );
       const list = cols.map((c) => `"${c.column_name}"`).filter((c) => !omit.has(c.slice(1, -1)));
