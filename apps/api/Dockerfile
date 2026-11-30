@@ -6,7 +6,7 @@
 # Base image pinned by digest (multi-arch index), bumped by Dependabot; pnpm pinned by hash in
 # package.json (packageManager), which corepack checks.
 
-FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS build
+FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS build
 # pnpm from the version pinned in package.json (packageManager), no global install.
 RUN corepack enable
 WORKDIR /repo
@@ -25,7 +25,7 @@ RUN pnpm --filter contracts --filter telemetry --filter logger build && pnpm --f
 # Production dependencies only, with the workspace packages (contracts, telemetry, logger) copied in, not linked.
 RUN pnpm --filter api deploy --prod /out
 
-FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS runtime
+FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build --chown=root:root /out/node_modules ./node_modules
