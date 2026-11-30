@@ -23,6 +23,8 @@ tools/invoice-gen/out/
 # Playwright
 playwright-report/
 test-results/
+# Lighthouse reports of pnpm perf:web (T7.6); CI uploads them as an artifact
+perf-results/
 
 # Throw-away storage used by api tests
 apps/api/.test-data/

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { formatDate, formatMoney, formatNumber, formatPercent, formatUsdEstimate } from './format';
 
 const NBSP = ' ';
@@ -54,5 +54,41 @@ describe('formatUsdEstimate', () => {
     expect(formatUsdEstimate(0.004504, 'en')).toBe('$0.0045');
     expect(formatUsdEstimate(0.004504, 'vi')).toBe(`0,0045${NBSP}US$`);
     expect(formatUsdEstimate(0, 'en')).toBe('$0.0000');
+  });
+});
+
+describe('formatter reuse (T7.6: building an Intl formatter costs milliseconds)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('builds one DateTimeFormat for many dates with the same locale and options', () => {
+    const built = vi.spyOn(Intl, 'DateTimeFormat');
+    const options = { dateStyle: 'full', timeStyle: 'long' } as const; // used nowhere else in this file
+    const days = ['2026-01-01T00:00:00Z', '2026-02-01T00:00:00Z', '2026-03-01T00:00:00Z'];
+    const out = days.map((d) => formatDate(d, 'en', options));
+    expect(new Set(out).size).toBe(3);
+    expect(built).toHaveBeenCalledTimes(1);
+  });
+
+  it('never hands one call the formatter of other options or another locale', () => {
+    const iso = '2026-10-18T17:30:00Z';
+    const short = formatDate(iso, 'en');
+    const long = formatDate(iso, 'en', { dateStyle: 'medium', timeStyle: 'short' });
+    expect(short).toBe('Oct 19, 2026');
+    expect(long).not.toBe(short);
+    expect(formatDate(iso, 'vi')).toBe('19 thg 10, 2026');
+    expect(formatMoney(100, 'USD', 'en')).toBe('$1.00');
+    expect(formatMoney(100, 'VND', 'en')).toBe('₫100');
+  });
+
+  it('stays correct after many distinct currencies fill the cache', () => {
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    for (let i = 0; i < 300; i++) {
+      const code = `X${letters[Math.floor(i / 26) % 26]}${letters[i % 26]}`;
+      const fresh = new Intl.NumberFormat('en-US', { style: 'currency', currency: code });
+      expect(formatMoney(0, code, 'en')).toBe(fresh.format(0));
+    }
+    expect(formatMoney(1234567, 'VND', 'vi')).toBe(`1.234.567${NBSP}₫`);
   });
 });

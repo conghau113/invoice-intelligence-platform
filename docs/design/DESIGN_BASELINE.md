@@ -111,4 +111,4 @@ A dashed frame and words carry the difference, not colour alone. All colours are
 - T1.7 (app shell): use `--sidebar-*`, `ThemeToggle`, `LanguageSwitcher`; layout width `--content-max`.
 - T2.5, T2.6: `DataTable`, `StatusBadge`, `StatePanel`. Every list (approved invoices, review queue, members, notifications) uses `ListPagination`, `AppliedFilters`, `ListPageHeader` and `TableSkeleton` rather than its own table chrome; the API side follows ADR 0019.
 - T3.4: `FormField`, `warning` tokens for low-confidence fields.
-- T7.6: Lighthouse CI will re-measure LCP, CLS and INP; the theme cookie makes the layout dynamic.
+- T7.6 (done): `pnpm perf:web` measures LCP, CLS and INP of dashboard, list and review on every web change (`.github/workflows/lighthouse.yml`); results in [web-vitals-v1](../reports/web-vitals-v1.md). The theme cookie keeps the layout dynamic; measured, it is not the bottleneck (first byte about 40 ms locally).
