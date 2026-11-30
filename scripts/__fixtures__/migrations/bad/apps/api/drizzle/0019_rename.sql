@@ -1,0 +1,1 @@
+ALTER TABLE "a" RENAME COLUMN "x" TO "y";

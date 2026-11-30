@@ -46,3 +46,6 @@ load/k6/results/
 
 # pnpm --filter ai audit:py: the exported requirement list pip-audit reads (T7.4)
 apps/ai/.audit-requirements.txt
+scripts/.test-tmp/
+# Deploy state on the server (infra/prod/scripts/deploy.sh): running and previous commit, lock
+infra/prod/.deploy/

@@ -1,0 +1,168 @@
+# Continuous delivery (T7.5, runbook docs/setup/ORACLE.md).
+#   pull request  build the three images for amd64 and arm64, push nothing (a broken Dockerfile is
+#                 caught before main; Phát sinh T3.9)
+#   push to main  same build, push to GHCR by digest, join each image into one multi-arch tag
+#                 sha-<commit> (+ main), then deploy that commit over SSH
+# Each architecture builds on its own native runner (ubuntu-24.04-arm is free for public
+# repositories), not under QEMU emulation, which is many times slower for the Next.js build.
+#
+# Deploy runs only when the repository variable DEPLOY_HOST is set (there is no VM yet, T4.7);
+# until then the job shows as skipped. Secrets and variables it needs: ORACLE.md §4.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - apps/**
+      - packages/**
+      - infra/prod/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.base.json
+      - eval/reports/*.json
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io/${{ github.repository }}
+  # Images are pushed only from main (a push, or a manual run on main), never from a PR.
+  PUSH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+
+concurrency:
+  group: deploy-build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build ${{ matrix.image }} (${{ matrix.arch.name }})
+    runs-on: ${{ matrix.arch.runner }}
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, web, ai]
+        arch:
+          - { name: amd64, platform: linux/amd64, runner: ubuntu-24.04 }
+          - { name: arm64, platform: linux/arm64, runner: ubuntu-24.04-arm }
+        include:
+          - { image: api, context: ., file: apps/api/Dockerfile }
+          - { image: web, context: ., file: apps/web/Dockerfile }
+          - { image: ai, context: apps/ai, file: apps/ai/Dockerfile }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - if: env.PUSH == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          platforms: ${{ matrix.arch.platform }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          # By digest only: the tag is put on the multi-arch list in the merge job.
+          outputs: ${{ env.PUSH == 'true' && format('type=image,name={0}/{1},push-by-digest=true,name-canonical=true,push=true', env.REGISTRY, matrix.image) || 'type=cacheonly' }}
+          cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.arch.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}-${{ matrix.arch.name }}
+      - if: env.PUSH == 'true'
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          mkdir -p digests
+          touch "digests/${DIGEST#sha256:}"
+      - if: env.PUSH == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: digest-${{ matrix.image }}-${{ matrix.arch.name }}
+          path: digests/*
+          retention-days: 1
+          if-no-files-found: error
+
+  merge:
+    name: tag ${{ matrix.image }}
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        image: [api, web, ai]
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: digest-${{ matrix.image }}-*
+          path: digests
+          merge-multiple: true
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Multi-arch tag sha-<commit> and main
+        working-directory: digests
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ matrix.image }}
+        run: |
+          digests=(*)
+          test "${#digests[@]}" -eq 2 # one digest per architecture
+          docker buildx imagetools create -t "$IMAGE:sha-$GITHUB_SHA" -t "$IMAGE:main" \
+            "${digests[@]/#/$IMAGE@sha256:}"
+          docker buildx imagetools inspect "$IMAGE:sha-$GITHUB_SHA"
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_HOST != ''
+    needs: merge
+    runs-on: ubuntu-24.04
+    # Environment secrets; the environment allows the main branch only (ORACLE.md §4).
+    environment: production
+    # One deploy at a time and never cancelled halfway; a newer commit waits for the running one.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER || 'deploy' }}
+      DEMO_HOST: ${{ vars.DEMO_HOST }}
+    steps:
+      - name: SSH key and pinned host key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      # The key's forced command on the server (infra/prod/scripts/ssh-gate.sh) accepts only
+      # "deploy <sha>" and a few others; deploy.sh also checks the commit is on main.
+      - name: Deploy ${{ github.sha }}
+        run: >-
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes
+          -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$DEPLOY_USER@$DEPLOY_HOST" "deploy $GITHUB_SHA"
+      - name: Smoke test through Caddy
+        run: |
+          curl -fsS --retry 6 --retry-delay 10 --retry-all-errors "https://$DEMO_HOST/api/health"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DEMO_HOST/auth/admin/")
+          test "$code" = 404 # the Keycloak console stays private
+      - name: Running version
+        if: always()
+        run: >-
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes
+          -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$DEPLOY_USER@$DEPLOY_HOST" status

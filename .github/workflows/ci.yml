@@ -94,6 +94,11 @@ jobs:
         run: pnpm check:links
       - name: Eval dataset (hash of each file)
         run: pnpm check:eval-dataset
+      - name: Migrations follow expand/contract
+        run: pnpm check:migrations
+      # The backup/restore tests encrypt and decrypt for real (age, BSD-3-Clause, Ubuntu package).
+      - name: age for the backup tests
+        run: sudo apt-get install -y --no-install-recommends age
       - name: Gate tests (negative cases)
         run: pnpm test:scripts
 

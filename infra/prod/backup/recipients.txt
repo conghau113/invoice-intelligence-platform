@@ -1,0 +1,7 @@
+# age PUBLIC key(s) the daily backup is encrypted to (backup.sh, T7.5). One per line, comments
+# start with #. Only public keys belong here; the private key stays off the server and out of
+# the repo (docs/setup/ORACLE.md §9). Until a key is added, backup.sh fails: age refuses a
+# recipients file with no recipient.
+#
+# Add yours: age-keygen -o ~/.config/invoice-backup/age-key.txt, then paste the line it prints
+# after "Public key:" below.
