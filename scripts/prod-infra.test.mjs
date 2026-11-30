@@ -113,6 +113,13 @@ test('snapshot: rows of a tenant that is not a demo tenant are refused', async (
   await assert.rejects(verifySnapshot(join(FIXTURES, 'foreign-tenant')), /not a demo tenant/);
 });
 
+test('snapshot: Q&A chunks travel with the snapshot, and a chunk of another tenant is refused', async () => {
+  await assert.rejects(
+    verifySnapshot(join(FIXTURES, 'foreign-tenant-chunk')),
+    /chunks row of a tenant that is not a demo tenant/,
+  );
+});
+
 test('snapshot: a table the importer does not know is refused', async () => {
   await assert.rejects(verifySnapshot(join(FIXTURES, 'unknown-table')), /unknown table/);
 });
