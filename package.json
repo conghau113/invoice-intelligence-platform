@@ -11,6 +11,7 @@
     "test": "turbo run test",
     "test:int": "pnpm --filter api test:int",
     "test:e2e": "pnpm --filter web test:e2e",
+    "perf:web": "pnpm --filter web perf",
     "build": "turbo run build",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

@@ -1,0 +1,124 @@
+name: Lighthouse
+
+# Core Web Vitals of the three main pages (T7.6, NFR-11): dashboard, document list, review.
+# A "special" gate (docs/plan/WORKFLOW.md §5): it runs when something that ships to the browser
+# changes, and by hand. Gated on Google's "good" limits, desktop preset, median of 3 runs:
+# LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms (apps/web/perf/budget.ts). Report: docs/reports/web-vitals-v1.md.
+# The path filter leaves out apps/api and apps/ai, although a slower API also slows the pages:
+# run it by hand (workflow_dispatch) after such a change. Do not make this check "required" while
+# the filter stands, or a PR that does not touch the web would wait on it forever.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/web/**
+      - packages/contracts/**
+      - packages/telemetry/**
+      - pnpm-lock.yaml
+      - .github/workflows/lighthouse.yml
+  pull_request:
+    paths:
+      - apps/web/**
+      - packages/contracts/**
+      - packages/telemetry/**
+      - pnpm-lock.yaml
+      - .github/workflows/lighthouse.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The same stack as the e2e job in ci.yml (keep the two in step): Keycloak, Postgres, Redis,
+  # the API and web production builds, the worker and the AI service with the fake LLM. The
+  # review page needs a document the spec uploads and the queue extracts. Every value below is a
+  # throw-away CI default, not a secret.
+  web-vitals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      E2E_START_SERVERS: '1'
+      OIDC_ISSUER_URL: http://localhost:8080/realms/invoice
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ci-only-session-key-not-a-secret-0123456789
+      KEYCLOAK_ISSUER: http://localhost:8080/realms/invoice
+      KEYCLOAK_CLIENT_ID: web
+      KEYCLOAK_CLIENT_SECRET: web-secret-dev-only
+      API_BASE_URL: http://localhost:3001
+      DATA_DIR: ${{ github.workspace }}/data
+      EVAL_REPORTS_DIR: ${{ github.workspace }}/eval/reports
+      REDIS_URL: redis://localhost:6380
+      AI_SERVICE_URL: http://localhost:8000
+      AI_SERVICE_TOKEN: ci-only-token-not-a-secret-0123456789
+      LLM_RPM: 6000
+      LLM_TPM: 100000000
+      EMBED_RPM: 6000
+      EMBED_TPM: 100000000
+      REALTIME_TOKEN_SECRET: ci-only-realtime-key-not-a-secret-0123456789
+      REALTIME_ALLOWED_ORIGINS: http://localhost:3000
+      REALTIME_PUBLIC_URL: http://localhost:3001
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: corepack enable
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Throw-away database passwords
+        run: |
+          for name in POSTGRES_PASSWORD APP_DB_PASSWORD; do
+            value=$(openssl rand -hex 16)
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+      - name: Start Postgres, Redis and Keycloak
+        run: docker compose up -d --wait postgres redis keycloak
+      - name: Migrate and seed
+        run: |
+          export DATABASE_OWNER_URL="postgres://invoice:${POSTGRES_PASSWORD}@localhost:5433/invoice"
+          pnpm --filter api db:migrate && pnpm --filter api db:seed
+      - name: Build api and web
+        run: pnpm turbo run build --filter=api --filter=web
+      # Lighthouse drives Playwright's full Chromium (new headless), not the headless shell.
+      - name: Install Chromium
+        run: pnpm --filter web exec playwright install --with-deps chromium
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: 0.13.0
+          enable-cache: true
+          cache-dependency-glob: apps/ai/uv.lock
+      - name: Install the AI service
+        working-directory: apps/ai
+        run: uv sync --frozen --no-build
+      - name: Measure
+        run: |
+          export DATABASE_URL="postgres://invoice_app:${APP_DB_PASSWORD}@localhost:5433/invoice"
+          trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+          (cd apps/ai && exec env LLM_PROVIDER=fake uv run --frozen --no-build uvicorn app.main:app --port 8000) > "$RUNNER_TEMP/ai.log" 2>&1 &
+          (cd apps/api && exec node dist/worker.js) > "$RUNNER_TEMP/worker.log" 2>&1 &
+          worker=$!
+          for _ in $(seq 1 30); do curl -fsS http://localhost:8000/health && break; sleep 1; done
+          kill -0 "$worker" || { echo "worker exited at start"; cat "$RUNNER_TEMP/worker.log"; exit 1; }
+          pnpm perf:web
+        env:
+          NODE_ENV: production
+      # Always: a passing run's reports are the measurement; a failing one's say why.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: |
+            apps/web/perf-results
+            apps/web/test-results
+            ${{ runner.temp }}/ai.log
+            ${{ runner.temp }}/worker.log
+          retention-days: 14
+      - name: Keycloak logs on failure
+        if: failure()
+        run: docker compose logs keycloak --tail 80
