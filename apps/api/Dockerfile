@@ -2,9 +2,11 @@
 # One image for the API, the worker and the one-shot db steps (migrate, seed): same code, other
 # entry point (infra/prod/compose.prod.yaml sets `command`). Build context = repository root:
 #   docker build -f apps/api/Dockerfile .
-# Built natively on the arm64 demo VM (T4.7); CI multi-arch builds come in T7.5.
+# CI builds it for linux/amd64 and linux/arm64 and pushes it to GHCR (.github/workflows/deploy.yml).
+# Base image pinned by digest (multi-arch index), bumped by Dependabot; pnpm pinned by hash in
+# package.json (packageManager), which corepack checks.
 
-FROM node:24.21.0-bookworm-slim AS build
+FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS build
 # pnpm from the version pinned in package.json (packageManager), no global install.
 RUN corepack enable
 WORKDIR /repo
@@ -23,7 +25,7 @@ RUN pnpm --filter contracts --filter telemetry --filter logger build && pnpm --f
 # Production dependencies only, with the workspace packages (contracts, telemetry, logger) copied in, not linked.
 RUN pnpm --filter api deploy --prod /out
 
-FROM node:24.21.0-bookworm-slim AS runtime
+FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build --chown=root:root /out/node_modules ./node_modules

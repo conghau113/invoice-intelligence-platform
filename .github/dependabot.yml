@@ -58,3 +58,13 @@ updates:
     groups:
       compose-images:
         patterns: ['*']
+
+  # Base images are pinned by digest in the Dockerfiles (T7.5); Dependabot bumps tag and digest.
+  - package-ecosystem: docker
+    directories: [/apps/api, /apps/web, /apps/ai]
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      base-images:
+        patterns: ['*']
