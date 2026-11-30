@@ -68,20 +68,21 @@ Realm chỉ được import ở lần khởi động đầu (DB `keycloak` trố
 
 Demo không gọi LLM, nên tài liệu được xử lý trên máy bạn (dev stack, Gemini free tier, chỉ dữ liệu tổng hợp; kiểm $0 trên trang billing như T4.4), rồi copy lên server.
 
-1. Ghi lại thời điểm bắt đầu (`date -Iseconds`), rồi upload qua UI dev một lô từ `eval/datasets/v1/documents` (**không** dùng `injection-*`). Gợi ý cho `acme`: mỗi biến thể một file, `invoice-0000.pdf` (pdf-clean), `invoice-0001.pdf` (nhiều dòng), `invoice-0004.pdf` (nhiều trang), `invoice-0003.png`, `invoice-0019.png` (nhiễu), `invoice-0006.jpg` (nghiêng), `invoice-0014.jpg` (độ phân giải thấp), `invoice-0024.jpg` (EXIF xoay), cùng 4 file XML `invoice-0050.xml` đến `invoice-0053.xml`. Đăng nhập `viewer`/`consultant` để cho `globex` vài file XML.
-2. Duyệt khoảng một nửa, sửa vài field trước khi duyệt (để trang Thống kê có tỉ lệ sửa), để phần còn lại ở `needs_review`.
+1. Trên dev stack (`pnpm dev:stack`, model thật), chạy `pnpm demo:seed` (T7.7). Script tải lên và duyệt qua BFF đúng bộ file trong `apps/web/demo/plan.ts`: `acme` có 50 hoá đơn đã duyệt (38 XML, 12 PDF/ảnh duyệt theo đáp án của bộ eval), 5 chờ duyệt, 4 file hỏng có mã lỗi; `globex` có 6 hoá đơn đã duyệt và 1 chờ duyệt. Dòng log đầu in run id và thời điểm bắt đầu. Dừng giữa chừng thì chạy lại với `DEMO_SEED_RUN=<run id>`, không tạo bản trùng.
+2. Chờ hàng đợi `rag-index` chạy hết (mọi hoá đơn đã duyệt có `chunks`), vì snapshot mang theo vector cho hỏi đáp.
 3. Export (chỉ tài liệu tạo sau mốc thời gian, ở trạng thái đã xong, có file):
    ```bash
    cd apps/api
    SOURCE_DATABASE_URL=postgres://invoice:<mật khẩu dev>@localhost:5433/invoice \
    DATA_DIR=$PWD/../../data \
-     node ../../infra/prod/scripts/demo-snapshot.mjs export ../../infra/prod/snapshot --since <thời điểm bước 1>
+     node ../../infra/prod/scripts/demo-snapshot.mjs export ../../infra/prod/snapshot --since <thời điểm bắt đầu của lần seed đầu>
    ```
 4. Copy `infra/prod/snapshot/` lên server (`scp -r`), rồi import một lần vào DB trống:
    ```bash
    docker compose -f compose.prod.yaml --profile tools run --rm demo-import
    ```
-   Import kiểm hash từng file trước khi ghi, từ chối tenant không phải demo, và từ chối nếu tenant demo đã có tài liệu. Nếu chèn dữ liệu lỗi giữa chừng thì transaction rollback và các file vừa ghi bị xoá, nên sửa lỗi rồi chạy lại là an toàn.
+   Import kiểm hash từng file trước khi ghi, bỏ qua cột generated (`chunks.content_tsv`, Postgres tự tính), từ chối tenant không phải demo, và từ chối nếu tenant demo đã có tài liệu. Nếu chèn dữ liệu lỗi giữa chừng thì transaction rollback và các file vừa ghi bị xoá, nên sửa lỗi rồi chạy lại là an toàn.
+5. Đi lại phần production của kịch bản demo (`docs/interview/demo-script.md`), 8 cảnh, trên chính server: `DEMO_BASE_URL=https://$DEMO_HOST DEMO_USER_PASSWORD=... pnpm demo:check` (chạy từ máy dev).
 
 ## Diễn tập trên laptop (trước khi có VM)
 

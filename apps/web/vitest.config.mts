@@ -8,7 +8,7 @@ export default defineConfig({
     server: { deps: { inline: ['next-intl'] } },
     environment: 'node',
     // perf/ holds the Web Vitals budget (T7.6); its spec runs under playwright.perf.config.ts.
-    include: ['src/**/*.test.{ts,tsx}', 'perf/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}', 'perf/**/*.test.ts', 'demo/**/*.test.ts'],
     // Up to three suites run at once under turbo, so one worker per core oversubscribes the machine.
     // The timeouts are there to catch a hang: 5 s of wall clock also fails a slow machine, and the
     // first test of a file pays for loading modules (slowest measured under load: 26 s, T3.9).

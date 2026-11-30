@@ -10,7 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "perf": "playwright test -c playwright.perf.config.ts"
+    "perf": "playwright test -c playwright.perf.config.ts",
+    "demo:seed": "playwright test -c playwright.demo.config.ts seed-demo",
+    "demo:check": "playwright test -c playwright.demo.config.ts demo-script"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.1",
