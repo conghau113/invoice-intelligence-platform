@@ -4,7 +4,7 @@
 >
 > 🇻🇳 Tiếng Việt: [PROJECT_OVERVIEW.vi.md](PROJECT_OVERVIEW.vi.md)
 
-**Status:** planning complete, implementation starting. Every number marked *target* becomes a measured value with a linked report as milestones finish.
+**Status (2026-12-02):** milestones M0–M7 implemented and measured; M8 (documentation, demo video, interview practice) in progress. No public demo yet: the planned free host refused the sign-up, so the deployment is rehearsed locally ([README](../README.md#run-it-locally)).
 
 ---
 
@@ -58,32 +58,36 @@ Full details: [Architecture](architecture/ARCHITECTURE.md) · [Data model](archi
 | Reliability | Token-bucket rate limiting, cache-aside, circuit breaker | (0012, 0013) |
 | Observability | OpenTelemetry → Grafana Cloud | Vendor-neutral tracing across 4 services (0015) |
 | Storage | `StoragePort` + local filesystem adapter (S3-compatible adapter optional) | Simple, maintained, swappable (0017) |
-| Delivery | Docker (multi-arch amd64/arm64), GitHub Actions, GHCR, Caddy + Let's Encrypt, Oracle Cloud Always Free ARM VM, DuckDNS | €0, real ops skills (0010); read-only public demo (0018) |
-| Quality | Vitest, pytest, Testcontainers, Playwright, k6, Lighthouse CI, gitleaks | Behavioural tests against real Postgres; performance and security gates |
+| Delivery | Docker (multi-arch amd64/arm64), GitHub Actions, GHCR, Caddy + Let's Encrypt, Oracle Cloud Always Free ARM VM, DuckDNS (planned; sign-up refused, not deployed yet) | €0, real ops skills (0010); read-only public demo (0018) |
+| Quality | Vitest, pytest, Testcontainers, Playwright, k6, Lighthouse, gitleaks | Behavioural tests against real Postgres; performance and security gates |
 
-## Measured results *(filled in as milestones complete)*
+## Measured results
+
+Selected numbers; each links to the report it comes from. The full set, with dates and known limits, is in the [README](../README.md#measured-results).
 
 | Metric | Target | Result | Evidence |
 |---|---|---|---|
-| Cross-tenant leakage in tests | 0 | — | CI |
-| Extraction field accuracy (100-doc synthetic set) | set from baseline | — | `eval/reports/` |
-| Cost per document | reported | — | `eval/reports/` |
-| RAG retrieval hit@5 / citation precision | reported | — | `eval/rag/` |
-| API p95 (reads, 20 VUs) | < 300 ms | — | `docs/reports/load-test-v1.md` |
-| Core Web Vitals (key pages) | "good" | — | Lighthouse CI |
-| Infra cost | €0 | — | — |
+| Cross-tenant leakage in tests | 0 | 0: isolation tests against a real Postgres, in CI | [`tenant-isolation.int-spec.ts`](../apps/api/test/tenant-isolation.int-spec.ts), [`qa-isolation.int-spec.ts`](../apps/api/test/qa-isolation.int-spec.ts) |
+| Extraction, all 8 critical fields right (100-doc synthetic set) | floors in ADR 0020 | 93 / 100; line F1 0.983 | [`compare-v1.md`](../eval/reports/compare-v1.md) |
+| Cost per document | reported | $0.0045 at list price; $0 paid (free tier) | [`compare-v1.md`](../eval/reports/compare-v1.md) |
+| RAG retrieval hit@5 / citation precision | reported | 39/45 / 36/40 (LLM judge); every answer cites or refuses, 90/90 | [`rag-v1.md`](../eval/reports/rag-v1.md) |
+| API p95 (reads, 20 VUs) | < 300 ms | 19-21 ms | [`load-test-v1.md`](reports/load-test-v1.md) |
+| No lost or duplicated jobs on restarts | 0 / 0 | 0 / 0 after switching Redis to AOF (18 of 18 lost before); partly met | [`failure-drill-v1.md`](reports/failure-drill-v1.md) |
+| Core Web Vitals (key pages) | "good" | good on desktop; not on the mobile preset | [`web-vitals-v1.md`](reports/web-vitals-v1.md) |
+| High findings in dependency scans | 0 | 0 (6 before the review, all in a dev-only CLI) | [`security-review-v1.md`](reports/security-review-v1.md) |
+| Infra cost | €0 | 0 paid: free tiers, no billing account | [`compare-v1.md`](../eval/reports/compare-v1.md) ("amount actually paid"), [LEGAL](LEGAL.md) |
 
 ## How I used AI
 
 The code is written mostly by an AI coding agent (Claude Code) and reviewed by me. The process is designed so I can explain every part:
 
-1. **Plan before code.** Product, architecture, data model, API, AI pipeline, security, legal notes, 18 ADRs, and a 70-task plan were written, reviewed against public sources, and frozen before implementation.
+1. **Plan before code.** Product, architecture, data model, API, AI pipeline, security, legal notes, 18 ADRs, and a 70-task plan (20 ADRs and 76 tasks by M8) were written, reviewed against public sources, and frozen before implementation.
 2. **One task at a time.** Each task has inputs, scope, verifiable "done when" checks and review questions. The agent plans first, I approve, it implements and must show evidence (test output, command results).
 3. **Comprehension gate.** After every task I answer review questions without the agent; tasks are not marked done until I can.
 4. **Automated gates.** CI checks types, tests (incl. real-database isolation tests), i18n parity, ADR index, docs links, secrets.
 5. **Learning log.** What I learned and where the agent was wrong, per task — excerpts below.
 
-*Examples of rejected agent output and agent mistakes will be added here from `docs/learning-log.md`.*
+Prompts, rejected agent output and the agent mistakes the process caught: [How I used AI](../README.md#how-i-used-ai) in the README.
 
 ## Roadmap
 
