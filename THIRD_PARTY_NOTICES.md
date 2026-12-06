@@ -184,7 +184,7 @@ Production dependencies of the pnpm workspace (`pnpm -r --prod licenses list`), 
 | dunder-proto | 1.0.1 | MIT | https://github.com/es-shims/dunder-proto#readme |
 | ee-first | 1.1.1 | MIT | https://github.com/jonathanong/ee-first#readme |
 | encodeurl | 2.0.0 | MIT | https://github.com/pillarjs/encodeurl#readme |
-| engine.io | 6.6.11 | MIT | https://github.com/socketio/socket.io/tree/main/packages/engine.io#readme |
+| engine.io | 6.6.13 | MIT | https://github.com/socketio/socket.io/tree/main/packages/engine.io#readme |
 | engine.io-client | 6.6.8 | MIT | https://github.com/socketio/socket.io/tree/main/packages/engine.io-client#readme |
 | engine.io-parser | 5.2.3 | MIT | https://github.com/socketio/socket.io/tree/main/packages/engine.io-parser#readme |
 | es-define-property | 1.0.1 | MIT | https://github.com/ljharb/es-define-property#readme |
@@ -337,7 +337,7 @@ Production dependencies of the pnpm workspace (`pnpm -r --prod licenses list`), 
 | uuid | 11.1.1 | MIT | https://github.com/uuidjs/uuid#readme |
 | vary | 1.1.2 | MIT | https://github.com/jshttp/vary#readme |
 | wrappy | 1.0.2 | ISC | https://github.com/npm/wrappy |
-| ws | 8.21.3 | MIT | https://github.com/websockets/ws |
+| ws | 8.23.1 | MIT | https://github.com/websockets/ws |
 | xmlhttprequest-ssl | 2.1.2 | MIT | https://github.com/mjwwit/node-XMLHttpRequest#readme |
 | xtend | 4.0.2 | MIT | https://github.com/Raynos/xtend |
 | yallist | 4.0.0 | ISC | https://github.com/isaacs/yallist#readme |
