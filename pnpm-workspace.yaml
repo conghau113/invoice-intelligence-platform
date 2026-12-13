@@ -26,6 +26,11 @@ allowBuilds:
 # Dev only (T7.4, `pnpm audit --audit-level high` in CI): the shadcn CLI pulls undici 7 (six
 # advisories, e.g. GHSA-xjj6-f33q-929c) and systeminformation (GHSA-3f7j-7jwc-fxfj) through
 # @shadcn/registry and @dotenvx/dotenvx.
+# API runtime (2026-12-06, advisories published after M7): socket.io (via
+# @nestjs/platform-socket.io) pins engine.io 6.6.11 (DoS, GHSA-c8pq-854x-25q2, GHSA-v775-f652-7rv6)
+# and engine.io pins ws 8.21.3 (DoS, GHSA-37g9-w4hg-h9qr). Dev only: eslint, testcontainers and
+# other tools pull cross-spawn 7.0.6 (Windows-only command injection, GHSA-ghv9-86vm-4v8m and two
+# related advisories).
 overrides:
   body-parser@2: ^2.4.0
   multer@2: ^2.5.0
@@ -33,3 +38,6 @@ overrides:
   fast-uri@3: ^3.1.9
   undici@7: ^7.30.1
   systeminformation@5: ^5.33.16
+  engine.io@6: ^6.6.13
+  ws@8: ^8.23.1
+  cross-spawn@7: ^7.1.2
