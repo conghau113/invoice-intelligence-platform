@@ -16,18 +16,21 @@ erDiagram
   invoices ||--o{ chunks : "indexed as"
   tenants ||--o{ audit_logs : records
   users ||--o{ notifications : receives
+  documents ||--o{ notifications : "about"
+  documents ||--o{ idempotency_keys : "created by"
 
   tenants { uuid id PK; text alias UK; text name; timestamptz created_at }
   users { uuid id PK; text email; text display_name; timestamptz created_at }
-  memberships { uuid tenant_id FK; uuid user_id FK; text role }
+  memberships { uuid tenant_id FK; uuid user_id FK; text role; timestamptz created_at }
   documents { uuid id PK; uuid tenant_id; text status; text failure_code; text source_type; text storage_key; char64 content_hash; int version; uuid uploaded_by; timestamptz created_at }
   extractions { uuid id PK; uuid tenant_id; uuid document_id FK; int document_version; text source; jsonb data; jsonb warnings; text model; text prompt_version; int input_tokens; int output_tokens; int latency_ms; numeric cost_usd; timestamptz created_at }
   field_corrections { uuid id PK; uuid tenant_id; uuid extraction_id FK; int document_version; text field_path; jsonb ai_value; jsonb human_value; timestamptz created_at }
   invoices { uuid id PK; uuid tenant_id; uuid document_id FK; text invoice_no; text series; date issue_date; text seller_tax_code; text seller_name; text buyer_tax_code; char3 currency; bigint subtotal; bigint vat_amount; bigint total; int document_version; jsonb data; jsonb warnings; uuid approved_by; timestamptz approved_at }
   invoice_lines { uuid id PK; uuid tenant_id; uuid invoice_id FK; int line_no; text description; numeric quantity; text unit; bigint unit_price; numeric vat_rate; bigint amount }
-  chunks { uuid id PK; uuid tenant_id; uuid document_id FK; int document_version; uuid invoice_id FK; text kind; int ordinal; text content; tsvector content_tsv; vector768 embedding; text embedding_model; jsonb refs }
+  chunks { uuid id PK; uuid tenant_id; uuid document_id FK; int document_version; uuid invoice_id FK; text kind; int ordinal; text content; tsvector content_tsv; vector768 embedding; text embedding_model; jsonb refs; timestamptz created_at }
   audit_logs { bigint id PK; uuid tenant_id; uuid actor_id; text action; text entity; uuid entity_id; jsonb meta; inet ip; timestamptz at }
-  notifications { uuid id PK; uuid tenant_id; uuid user_id; text type; jsonb payload; timestamptz read_at }
+  notifications { uuid id PK; uuid tenant_id; uuid user_id; text kind; uuid document_id FK; text failure_code; timestamptz created_at; timestamptz read_at }
+  idempotency_keys { uuid tenant_id PK; text key PK; char64 request_hash; uuid document_id FK; int status_code; timestamptz created_at }
 ```
 
 ## Tables
@@ -73,6 +76,14 @@ erDiagram
 - **Reopening deletes the document's chunks in the same transaction** as the status change (T3.8): from the commit on, a reopened invoice cannot be retrieved. The audit entry `document.reopened` records `chunksRemoved` (a count). Retrieval (T5.3) still filters on the current version as a second layer.
 - Composite foreign keys with `tenant_id` to `invoices` and `documents`. They do not force `invoice_id` to be the invoice of that `document_id` and `document_version`: the index job does (it reads the invoice by id, document and version from `current_invoices`, and refuses an AI answer for anything else). RLS like every table; the app role has `SELECT, INSERT, DELETE` (no `UPDATE`: a chunk is replaced, never edited).
 - Planner behaviour (T5.2, measured as the app role under RLS): with a few chunks per tenant the query `ORDER BY embedding <=> $1 LIMIT k` reads the tenant's rows through `(tenant_id, document_id)` and sorts them (exact); at 2,000 chunks it uses `chunks_embedding_hnsw` on its own, with the RLS condition applied as a filter on the index scan.
+
+### idempotency_keys
+- One row per `Idempotency-Key` of an upload, primary key `(tenant_id, key)`: a retry with the same key and the same request (`request_hash`) gets the original answer again (`status_code` 201 or 200, and the same document) with `Idempotent-Replayed: true`; the same key with another request is refused (`IDEMPOTENCY_KEY_REUSED`).
+- Kept for 24 hours (`IDEMPOTENCY_WINDOW_HOURS`): an expired key is deleted when it is used again, in the same transaction; nothing else removes rows. RLS and grants `SELECT, INSERT, DELETE` (migrations `0005`, `0006`).
+
+### notifications
+- One row per finished extraction, for the uploader only: `kind` is `extraction_succeeded` or `extraction_failed`, `failure_code` is set only for a failure. Written by `DocumentStateMachine` in the same transaction as the status change (T6.5, ADR 0014), so a committed change always has its notification.
+- Holds ids and codes only, never document content: the web writes the sentence in the user's language. `read_at` is the only column the app role may update. Indexes: `(tenant_id, user_id, created_at DESC, id DESC)` for the list, and a partial index on unread rows for the badge.
 
 ### audit_logs
 - Append-only; never stores document content or extracted PII values — only ids and action names.

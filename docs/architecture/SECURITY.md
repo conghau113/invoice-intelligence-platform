@@ -9,7 +9,7 @@
 | Tenant data | Cross-tenant read/write | RLS + explicit tenant filter + isolation tests (T1.8, T5.7) |
 | Accounts | Token theft, session fixation | OIDC Auth Code + PKCE, httpOnly SameSite cookies (BFF), short access tokens, refresh rotation |
 | Upload pipeline | Malicious files, XXE, path traversal, oversized files | Streaming upload through the API with size limit, magic-byte check, server-generated keys, `defusedxml`, time limits |
-| LLM features | Prompt injection (direct + via stored documents), data exfiltration, excessive cost | Instructions/data separation, schema-constrained output, citation verification, rules engine, rate limits, per-tenant quotas |
+| LLM features | Prompt injection (direct + via stored documents), data exfiltration, excessive cost | Instructions/data separation, schema-constrained output, citation verification, rules engine, rate limits per user and per tenant (no daily quota yet, §6) |
 | Secrets | Leak via repo/logs | `.env` never committed or read by agents (hook), gitleaks in CI, secrets via GitHub Secrets / server env (Gemini key, DuckDNS token, backup key, SSH key) |
 | Public demo | Abuse, cost, receiving real personal data, provider-terms violations | Read-only mode, no upload, no live LLM calls (ADR 0018) |
 | Demo server | Remote compromise | SSH key only, password login disabled, only 80/443 open, containers non-root, automatic security updates |
@@ -65,7 +65,7 @@ An upload writes one row: `document.created`, or `document.upload_duplicate` whe
   - Whether a given model resists is measured in M4, not by the tests (they use a fake provider).
 - **Sensitive information disclosure (LLM02):** retrieval is tenant-scoped at the DB layer; the model only receives the retrieved chunks of the current tenant.
 - **Improper output handling (LLM05):** model output is never executed; aggregate queries use a validated structured filter → parameterized SQL.
-- **Unbounded consumption (LLM10):** per-tenant rate limits and daily quotas; demo account upload cap.
+- **Unbounded consumption (LLM10):** token buckets per user and per tenant for upload and Q&A (ADR 0012); the read-only demo has no upload and no LLM call. **Not built:** a daily quota per tenant, so a tenant can still spend the shared free-tier quota at the bucket's steady rate all day (security review v1: fail, tracked in Phát sinh).
 - **Data sent to providers:** synthetic data only. Gemini Unpaid Services terms allow use for product improvement and human review, and say not to submit personal information.
 - **Provider terms:** the public demo does not call the Gemini free tier, because the terms require Paid Services for API clients made available to users in the EEA/Switzerland/UK (ADR 0018).
 
