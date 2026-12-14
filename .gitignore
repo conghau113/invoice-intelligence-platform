@@ -40,8 +40,11 @@ eval/runs/
 # Demo data snapshot (infra/prod/scripts/demo-snapshot.mjs): copied to the server, not committed
 infra/prod/snapshot/
 
-# Personal mock-interview draft (2026-11-11): kept locally, not committed
+# Personal interview prep, kept locally, not committed: mock-interview draft (2026-11-11),
+# question bank and answers (T8.5, Hậu quyết 2026-12-14)
 docs/interview/mock-interview-draft.md
+docs/interview/QUESTIONS.md
+docs/interview/answers.md
 
 # k6 end-of-test summaries (T6.6)
 load/k6/results/
