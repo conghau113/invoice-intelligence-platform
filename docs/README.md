@@ -7,7 +7,7 @@
 | `architecture/` | C4 + flows, data model, API, AI pipeline, security, ADRs | EN |
 | `plan/` | Roadmap & timeline, workflow, feasibility review, task ledger, milestone task specs | VI |
 | `reports/` | Measured results: load test, failure drill, security review, retrospective | EN |
-| `interview/` | Question bank, answers, demo script | VI/EN |
+| `interview/` | Demo script | VI/EN |
 | `LEGAL.md` | Data policy, provider terms, licences, public demo rules | EN |
 | `setup/` | WSL2 dev environment, Oracle Always Free demo runbook | VI |
 | `design/` | Design baseline (created in T1.6b) | EN |
