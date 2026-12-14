@@ -1,7 +1,7 @@
-# ADR 0009: LLM provider: Gemini free tier behind a provider interface, plus one official-API fallback
+# ADR 0009: LLM provider: Gemini free tier behind a provider interface; no production fallback qualified yet
 
 - Status: Accepted (2026-11-08, T4.4)
-- Date: 2026-10-11, updated 2026-11-08 (T4.4)
+- Date: 2026-10-11, updated 2026-11-08 (T4.4); title changed 2026-12-13 (T8.2) to match the accepted decision (the Proposed version was titled "…, plus one official-API fallback")
 
 ## Context
 Need vision extraction, structured output, embeddings and answers at zero cost. Gemini API is available in Vietnam and has a free tier (no billing account). A March 2026 public benchmark of 20 invoices reported Gemini 3 Pro at 94.75% field accuracy (small sample, vendor blog). Unpaid Services terms: content may be used to improve Google products, human reviewers may read inputs/outputs, and users must not submit personal information; apps offered to users in the EEA/CH/UK must use Paid Services.

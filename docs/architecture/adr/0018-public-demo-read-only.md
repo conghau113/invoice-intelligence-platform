@@ -28,3 +28,10 @@ A public demo attracts arbitrary visitors. Risks: (1) visitors uploading real in
 
 ## Revisit when
 A paid provider with appropriate terms is approved by the owner, and a data-protection review is done.
+
+## Update 2026-12-13 (T8.2): what is built
+Built (T4.7): `DemoReadOnlyGuard` refuses every method other than GET/HEAD/OPTIONS with `403 DEMO_READ_ONLY` before authentication, tenant transactions open `READ ONLY`, the file volume is mounted read-only, the web shows no upload and a banner, and the demo build has no route to an LLM. The data is the synthetic snapshot of T7.7, chunks included.
+
+Not built: the precomputed answers for sample questions. Until they exist, Q&A is switched off on the demo build: `qa:ask` is not in `DEMO_PERMISSIONS` (`apps/api/src/modules/auth/permissions.ts`), so the web hides `/ask`, and Q&A is shown in the video instead (Phát sinh T7.7). The decision is unchanged: adding them means a list of questions with stored answers in the snapshot and a GET route that serves them, and no LLM call.
+
+No public instance runs yet (ADR 0010, update 2026-12-13); every point above was checked on the locally rehearsed production stack.

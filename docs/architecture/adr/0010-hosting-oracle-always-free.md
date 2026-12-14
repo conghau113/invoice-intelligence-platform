@@ -1,6 +1,6 @@
 # ADR 0010: Hosting: local development, public demo on Oracle Cloud Always Free (ARM)
 
-- Status: Accepted — owner approved card verification on 2026-10-12
+- Status: Accepted — owner approved card verification on 2026-10-12; fallback branch in effect since 2026-11-10 (no VM, see updates)
 - Date: 2026-10-11
 
 ## Context
@@ -36,3 +36,9 @@ Oracle Free Tier sign-up was refused twice ("an error occurred while creating yo
 
 ## Update 2026-11-29 (T7.5)
 Still no VM; the owner chose to make delivery ready and rehearse it locally rather than pick another host. CI builds the images for amd64 and arm64 on native GitHub runners (free for public repositories) and pushes them to GHCR; the deploy and backup jobs run once the repository variable `DEPLOY_HOST` names a machine. Runbook: `docs/setup/ORACLE.md`. The decision stays Accepted for Oracle; nothing in the delivery path is Oracle-specific apart from the idle-reclaim check, so any Ubuntu VM with Docker would do if the hosting choice changes.
+
+## Update 2026-12-13 (T8.2): status
+Still no VM at the end of M7. The decision itself already names what to do in that case: *"If no capacity or the VM is lost, rebuild or fall back to a recorded video demo."* That branch is the one in effect, so this ADR stays Accepted and is not superseded: nothing new was decided, and the owner chose twice (T4.7, T7.5) to keep Oracle as the target rather than adopt another host. In practice:
+- the public demo is the recorded video (T8.3); the production stack runs only on the local rehearsal (`infra/prod/compose.rehearsal.yaml`);
+- delivery is ready for any Ubuntu VM with Docker: CI builds amd64 and arm64 images to GHCR, and the deploy and backup jobs start once `DEPLOY_HOST` is set (T7.5, runbook `docs/setup/ORACLE.md`);
+- a paid VPS, or a second free provider, would need a new ADR that supersedes this one.

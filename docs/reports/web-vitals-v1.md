@@ -19,7 +19,8 @@ build of this task (Intl formatters reused, finding 6):
 | Review `/vi/documents/:id` (PDF) | 1,397 / 1,641 / 1,410 / 1,548 | 0.012 / 0.012 / 0.012 / 0.028 | 16 / 24 / 16 / 24 | 169 / 369 / 160 / 258 | 12,668 / 6,241 / 6,056 / 6,129 | **met** |
 
 **Mobile (not gated, reason recorded):** with Lighthouse's mobile preset (slow 4G, 4× CPU slowdown,
-simulated) LCP is over 2.5 s on all three pages. The page's real largest paint happens at its first
+simulated) LCP is over 2.5 s on the list and review pages in every run, and on the dashboard in 3 of 4 runs
+(2,343 ms in the fourth; corrected 2026-12-13, T8.2). The page's real largest paint happens at its first
 paint (observed LCP = observed FCP, 0.2-0.7 s on this machine); the simulated number counts every
 script requested before that paint as if the paint waited for it, and the shared JavaScript of the
 signed-in pages is large (see "Findings"). Not a target for v1; logged as follow-up.
@@ -103,7 +104,9 @@ signed-in pages is large (see "Findings"). Not a target for v1; logged as follow
   Postgres/Redis/Keycloak from `pnpm infra:up`.
 - Lighthouse 13.5.0 (desktop preset for the gate, default mobile preset for the extra run),
   Playwright 1.64.1 Chromium (full browser, new headless).
-- Not yet measured on the CI runner: `lighthouse.yml` runs on the first push that changes the web.
+- On the CI runner (added 2026-12-13, T8.2): `lighthouse.yml` first passed on PR #78 (run 46482116093,
+  2026-11-30). Run 49087816856 on `main` (2026-12-13), desktop medians: dashboard LCP 847 ms, INP 24 ms;
+  list 881 ms, 16 ms; review 1,178 ms, 16 ms; CLS ≤ 0.012; mobile LCP (not gated) 3,179 / 3,783 / 5,629 ms.
 
 ## Reproduce
 

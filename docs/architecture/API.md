@@ -32,7 +32,7 @@
 | Method | Path | Permission |
 |---|---|---|
 | GET | `/auth/me` | authenticated — user, tenant id, `tenants` (aliases to switch to), roles, permissions |
-| GET | `/tenants/current/members` | `tenant:manage` |
+| GET | `/tenants/current/members` | `tenant:manage` — **not built** (2026-12-13): the permission exists and the web menu links `/settings/members`, but neither the page nor this route is built |
 
 ### Documents
 | Method | Path | Permission | Notes |
@@ -41,7 +41,7 @@
 | GET | `/documents` | `document:read` | Paginated list with filters; items are `{id, status, sourceType, version, createdAt}`, plus `meta`. Cached per tenant and query in Redis for 30 s (T6.3, ADR 0013); every status change and upload of the tenant invalidates it after COMMIT, so the answer is current unless that invalidation failed, and then at most 30 s old |
 | GET | `/documents/:id` | `document:read` | `{id, status, sourceType, version, createdAt, failureCode, extraction, invoice, reopenedFrom}`; `failureCode` is set only while `failed`; `extraction` is `null` until one exists, else `{id, documentVersion, source, data (Invoice incl. fieldMeta), warnings, createdAt}`; `invoice` is the invoice approved at the current version, else `null`, as `{id, documentVersion, data, warnings, approvedAt}`; `reopenedFrom` has the same shape: the invoice approved before a reopen, not approved any more, and `null` whenever `invoice` is set, the document was never approved, or that older row no longer passes the schema (the form then starts from the extraction). Another tenant's id and a malformed id are both `404`; stored data that no longer matches the schema is `500 EXTRACTION_DATA_INVALID` |
 | GET | `/documents/:id/file` | `document:read` | Streams the file through the API after the permission check (no public file URLs) |
-| POST | `/documents/:id/retry` | `document:manage` | Only from `failed` |
+| POST | `/documents/:id/retry` | `document:manage` | **Not built** under this path: retrying a failed extraction is `POST /admin/jobs/:id/retry` (Admin, below) |
 | POST | `/documents/:id/approve` | `document:approve` | Body = corrected Invoice (JSON, ≤ 1 MB here and 100 KB on every other route, else `413 BODY_TOO_LARGE`; malformed JSON `400 BODY_INVALID`; schema failure or over the limits, ≤ 500 lines, ≤ 20 VAT rows, text ≤ 1,000 characters without NUL, `422 INVOICE_INVALID`); `If-Match` required. `200 {id, status, version, invoiceId, corrections, warnings}`; warnings never block |
 | POST | `/documents/:id/reopen` | `document:approve` | `approved → needs_review`, version+1, from `approved` only; no body; `If-Match` required. `200 {id, status, version}`. A document can reach version 20 at most, beyond that `409 REOPEN_LIMIT_REACHED`. Does not extract again |
 
@@ -49,7 +49,7 @@
 | Method | Path | Permission | Notes |
 |---|---|---|---|
 | POST | `/qa/ask` | `qa:ask` | Body `{question (1–1,000 chars after trim)}` (`QaAskBodySchema`), anything else `400 BODY_INVALID`. **Verify first, then stream** (T5.4): routing, retrieval, the answer and its citation check (or the SQL of an aggregate) all finish before the response starts, so nothing streamed is ever taken back. `200 text/event-stream`, events in `QA_STREAM_EVENTS` (`packages/contracts/src/qa.ts`), each `data` one JSON line: a lookup answer is `token` × n (`{text}`, joined they give the answer with `[n]` markers), then `citations`; an aggregate is `aggregate` (`{filter, results: [{currency, amount}] in minor units per currency (empty for `invoiceCount`), invoiceCount, sellers: [{name, taxCode}] (the suppliers actually added up, at most 20; a name filter is "contains"), sellerCount}`), then `citations`; otherwise `refusal` (`{reason}`: `OUT_OF_SCOPE`, `INSUFFICIENT_EVIDENCE`, `NO_MATCHING_INVOICES`, `ANSWER_REJECTED`). Always ends with `done`. `citations` is `{citations: [{n, documentId, documentVersion, invoiceId, chunkId, refs: [{document_id, field_path, page}]}]}`: for a lookup, `n` matches `[n]` in the text (exactly `[n]`, no spaces, so a marker is one `token`; `[1, 3]`, `[1-9]`, `[ 1 ]` are refused; so is an answer with an `http(s)://` or `www.` link that no cited chunk contains) and `chunkId` is a chunk retrieved for this question; for an aggregate, the first 50 invoices added up (`chunkId` null, `refs` the summed fields). The AI service cannot answer → `503 AI_SERVICE_UNAVAILABLE` before any event. The question is never logged. Closing the connection cancels the pending model call (not the question's embedding, which runs to its end). The question may not contain NUL. On the public demo the adapter also refuses to call the AI service (second layer behind the guard). Rate limit class `qa` (T6.1). The public demo refuses POST (ADR 0018). The browser reaches it through the web's `POST /api/qa/ask` (T5.5): same-origin only, the body is passed up unread, the events come back as a stream (`Cache-Control: no-cache, no-transform`), closing the browser connection aborts the call to the API, and the whole question has 90 s (then `504 UPSTREAM_UNAVAILABLE`); errors carry only `{code}` |
-| GET | `/qa/history` | `qa:ask` | Own questions only |
+| GET | `/qa/history` | `qa:ask` | **Not built** (2026-12-13): questions and answers are not stored |
 | POST | `/search/debug` | `qa:ask` | Internal, for debugging retrieval (T5.3); not used by the web app and `404` when `NODE_ENV=production` (POST is also refused on the demo). Body `{question (1–1,000 chars), topK? (1–20, default RAG_TOP_K)}`, anything else `400 BODY_INVALID`. `200 {model, topK, candidates, chunks: [{chunkId, documentId, documentVersion, invoiceId, kind, ordinal, content, refs, score, vectorRank, vectorDistance, ftsRank, ftsScore}]}`, best first; ranks are 1-based and `null` where that list did not return the chunk. The question cannot be embedded → `503 AI_SERVICE_UNAVAILABLE` |
 
 ### Insights
@@ -70,8 +70,8 @@
 ### Admin (tenant_admin)
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/admin/jobs?state=failed` | Failed jobs with reason |
-| POST | `/admin/jobs/:id/retry` | Retry a failed job |
+| GET | `/admin/jobs?state=failed` | `document:manage` — failed jobs with reason |
+| POST | `/admin/jobs/:id/retry` | `document:manage` — `202`; re-queues a document whose job failed (`failed → queued`; a `processing` document whose job already failed goes through `failed` first), only when the job itself has failed |
 
 ## Realtime (Socket.IO, namespace `/realtime`, path `/realtime/socket.io`, T6.4)
 | Method | Path | Permission |
