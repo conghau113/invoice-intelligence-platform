@@ -1,6 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { ACME_ID, GLOBEX_ID } from './support/accounts';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 const nav = (page: Page, id: string) => page.getByTestId(`nav-${id}`);
 

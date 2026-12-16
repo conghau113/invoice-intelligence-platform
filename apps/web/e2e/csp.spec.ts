@@ -1,6 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { invoicePdf, uploadFile } from './support/documents';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 /**
  * T7.4: the Content-Security-Policy set by proxy.ts must block nothing the app itself needs. A
@@ -88,8 +89,6 @@ test.describe('content security policy', () => {
     const sockets: string[] = [];
     page.on('websocket', (ws) => sockets.push(ws.url()));
 
-    // admin, not accountant: the suite signs in as accountant almost everywhere, and every page
-    // here costs that user's per-minute read budget (rate limit), which the later specs then miss.
     await login(page, 'admin');
     for (const path of ['/vi/dashboard', '/vi/documents', '/vi/insights', '/vi/ask']) {
       await page.goto(path);

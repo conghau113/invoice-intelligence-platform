@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { expect, test, type Page, type Route } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 /**
  * Geometry of the app shell and the data table (docs/ui/UI_LAYOUT_SPEC.md, UI_TABLE_SPEC.md),

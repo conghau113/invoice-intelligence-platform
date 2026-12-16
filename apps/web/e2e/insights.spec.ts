@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 // T4.6: /insights reads GET /insights/extraction on the server and draws it, in both languages.
 test.describe('insights', () => {
