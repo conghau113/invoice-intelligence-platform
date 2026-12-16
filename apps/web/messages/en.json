@@ -39,7 +39,21 @@
     "sample": "SAMPLE"
   },
   "Login": {
-    "signIn": "Sign in"
+    "title": "Sign in",
+    "hint": "Use the account your organization gave you.",
+    "signIn": "Continue to sign in",
+    "passwordNote": "You enter your password on the system’s own sign-in page. This page never receives it.",
+    "failedTitle": "Sign-in did not complete",
+    "failedHint": "Try again. If it keeps failing, contact your organization’s administrator.",
+    "slogan": "From invoices to figures you have checked",
+    "intro": "Read XML, PDF and photographed invoices, check every figure before approval, then ask questions about the approved data.",
+    "extractTitle": "Automatic extraction",
+    "extractText": "Seller, buyer, line items, VAT and totals.",
+    "checkTitle": "Checked before approval",
+    "checkText": "Amounts, issue dates and tax codes are tested against business rules.",
+    "askTitle": "Answers with citations",
+    "askText": "Every answer points back to the original invoice.",
+    "sampleNote": "All data in this system is sample data (SAMPLE)."
   },
   "Dashboard": {
     "title": "Dashboard",

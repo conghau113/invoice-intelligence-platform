@@ -73,6 +73,13 @@
   /* Track of the always-visible horizontal scrollbar strip under a table */
   --scroll-track: #e6ebdc;
   --scroll-thumb: #7c8b60;
+  /* Brand side of the sign-in page (web and Keycloak): the same deep shade in light and dark */
+  --brand-panel: #3b4429;
+  --brand-panel-foreground: #ffffff;
+  /* Secondary text on brand-panel, a solid tint so the contrast gate can check it */
+  --brand-panel-muted: #dbe1cf;
+  /* Square behind an icon on brand-panel */
+  --brand-panel-tile: #535c40;
   /* Corner radius; globals.css derives the Tailwind radius scale from it */
   --radius: 0.5rem;
   /* Compact table row */
@@ -151,6 +158,13 @@
   /* Track of the always-visible horizontal scrollbar strip under a table */
   --scroll-track: #fbf6ec;
   --scroll-thumb: #988a75;
+  /* Brand side of the sign-in page (web and Keycloak): the same deep shade in light and dark */
+  --brand-panel: #685744;
+  --brand-panel-foreground: #ffffff;
+  /* Secondary text on brand-panel, a solid tint so the contrast gate can check it */
+  --brand-panel-muted: #f4e9d8;
+  /* Square behind an icon on brand-panel */
+  --brand-panel-tile: #7a6650;
 }
 
 [data-palette='forest'] {
@@ -217,6 +231,13 @@
   /* Track of the always-visible horizontal scrollbar strip under a table */
   --scroll-track: #b5cabf;
   --scroll-thumb: #2f4a3a;
+  /* Brand side of the sign-in page (web and Keycloak): the same deep shade in light and dark */
+  --brand-panel: #1e3327;
+  --brand-panel-foreground: #ffffff;
+  /* Secondary text on brand-panel, a solid tint so the contrast gate can check it */
+  --brand-panel-muted: #c8d7cf;
+  /* Square behind an icon on brand-panel */
+  --brand-panel-tile: #2f4a3a;
 }
 
 [data-palette='ochre'] {
@@ -283,6 +304,13 @@
   /* Track of the always-visible horizontal scrollbar strip under a table */
   --scroll-track: #faebd2;
   --scroll-thumb: #af7d2f;
+  /* Brand side of the sign-in page (web and Keycloak): the same deep shade in light and dark */
+  --brand-panel: #6b4510;
+  --brand-panel-foreground: #ffffff;
+  /* Secondary text on brand-panel, a solid tint so the contrast gate can check it */
+  --brand-panel-muted: #faebd2;
+  /* Square behind an icon on brand-panel */
+  --brand-panel-tile: #765018;
 }
 
 [data-palette='sienna'] {
@@ -349,6 +377,13 @@
   /* Track of the always-visible horizontal scrollbar strip under a table */
   --scroll-track: #f6dccd;
   --scroll-thumb: #c2603a;
+  /* Brand side of the sign-in page (web and Keycloak): the same deep shade in light and dark */
+  --brand-panel: #5e2a14;
+  --brand-panel-foreground: #ffffff;
+  /* Secondary text on brand-panel, a solid tint so the contrast gate can check it */
+  --brand-panel-muted: #f6dccd;
+  /* Square behind an icon on brand-panel */
+  --brand-panel-tile: #743c25;
 }
 
 .dark,
@@ -407,6 +442,10 @@
   --table-row-hover: #3d452d;
   --scroll-track: #3d452d;
   --scroll-thumb: #a9b58f;
+  --brand-panel: #3b4429;
+  --brand-panel-foreground: #ffffff;
+  --brand-panel-muted: #dbe1cf;
+  --brand-panel-tile: #535c40;
 }
 
 .dark[data-palette='cream'] {
@@ -464,6 +503,10 @@
   --table-row-hover: #6b5d4c;
   --scroll-track: #6b5d4c;
   --scroll-thumb: #e5d6bc;
+  --brand-panel: #685744;
+  --brand-panel-foreground: #ffffff;
+  --brand-panel-muted: #f4e9d8;
+  --brand-panel-tile: #7a6650;
 }
 
 .dark[data-palette='forest'] {
@@ -521,6 +564,10 @@
   --table-row-hover: #17231d;
   --scroll-track: #17231d;
   --scroll-thumb: #527363;
+  --brand-panel: #1e3327;
+  --brand-panel-foreground: #ffffff;
+  --brand-panel-muted: #c8d7cf;
+  --brand-panel-tile: #2f4a3a;
 }
 
 .dark[data-palette='ochre'] {
@@ -578,6 +625,10 @@
   --table-row-hover: #664616;
   --scroll-track: #664616;
   --scroll-thumb: #ebb86e;
+  --brand-panel: #6b4510;
+  --brand-panel-foreground: #ffffff;
+  --brand-panel-muted: #faebd2;
+  --brand-panel-tile: #765018;
 }
 
 .dark[data-palette='sienna'] {
@@ -635,6 +686,10 @@
   --table-row-hover: #592c18;
   --scroll-track: #592c18;
   --scroll-thumb: #d68764;
+  --brand-panel: #5e2a14;
+  --brand-panel-foreground: #ffffff;
+  --brand-panel-muted: #f6dccd;
+  --brand-panel-tile: #743c25;
 }
 
 /* "Follow the system": the same dark values when the operating system asks for dark. */
@@ -695,6 +750,10 @@
     --table-row-hover: #3d452d;
     --scroll-track: #3d452d;
     --scroll-thumb: #a9b58f;
+    --brand-panel: #3b4429;
+    --brand-panel-foreground: #ffffff;
+    --brand-panel-muted: #dbe1cf;
+    --brand-panel-tile: #535c40;
   }
 
   .system[data-palette='cream'] {
@@ -752,6 +811,10 @@
     --table-row-hover: #6b5d4c;
     --scroll-track: #6b5d4c;
     --scroll-thumb: #e5d6bc;
+    --brand-panel: #685744;
+    --brand-panel-foreground: #ffffff;
+    --brand-panel-muted: #f4e9d8;
+    --brand-panel-tile: #7a6650;
   }
 
   .system[data-palette='forest'] {
@@ -809,6 +872,10 @@
     --table-row-hover: #17231d;
     --scroll-track: #17231d;
     --scroll-thumb: #527363;
+    --brand-panel: #1e3327;
+    --brand-panel-foreground: #ffffff;
+    --brand-panel-muted: #c8d7cf;
+    --brand-panel-tile: #2f4a3a;
   }
 
   .system[data-palette='ochre'] {
@@ -866,6 +933,10 @@
     --table-row-hover: #664616;
     --scroll-track: #664616;
     --scroll-thumb: #ebb86e;
+    --brand-panel: #6b4510;
+    --brand-panel-foreground: #ffffff;
+    --brand-panel-muted: #faebd2;
+    --brand-panel-tile: #765018;
   }
 
   .system[data-palette='sienna'] {
@@ -923,6 +994,10 @@
     --table-row-hover: #592c18;
     --scroll-track: #592c18;
     --scroll-thumb: #d68764;
+    --brand-panel: #5e2a14;
+    --brand-panel-foreground: #ffffff;
+    --brand-panel-muted: #f6dccd;
+    --brand-panel-tile: #743c25;
   }
 }
 
@@ -982,4 +1057,8 @@
   --color-table-row-hover: var(--table-row-hover);
   --color-scroll-track: var(--scroll-track);
   --color-scroll-thumb: var(--scroll-thumb);
+  --color-brand-panel: var(--brand-panel);
+  --color-brand-panel-foreground: var(--brand-panel-foreground);
+  --color-brand-panel-muted: var(--brand-panel-muted);
+  --color-brand-panel-tile: var(--brand-panel-tile);
 }

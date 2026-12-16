@@ -163,6 +163,18 @@
     },
     "scroll-thumb": {
       "$value": "{color.sage.280}"
+    },
+    "brand-panel": {
+      "$value": "{color.sage.725}"
+    },
+    "brand-panel-foreground": {
+      "$value": "{color.white}"
+    },
+    "brand-panel-muted": {
+      "$value": "{color.sage.115}"
+    },
+    "brand-panel-tile": {
+      "$value": "{color.sage.625}"
     }
   }
 }

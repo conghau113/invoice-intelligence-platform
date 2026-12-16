@@ -36,7 +36,7 @@ Five palettes since T9.2, each with a light and a dark mode: Burnt sienna, Golde
 
 CSS variables: the default palette on `:root` and `.dark`, the others on `[data-palette='<id>']` and `.dark[data-palette='<id>']`, plus the dark values again for `.system` inside `@media (prefers-color-scheme: dark)`. Names follow shadcn (`--background`, `--primary`, `--ring`, `--sidebar-*`) so `components/ui` works unchanged; we add `--success`, `--warning`, `--info` and `-soft` pairs for badges and warnings (T3.4 uses `warning` for low-confidence fields), `--link` for the accent where it must read against the page (links, progress bars, the unread dot) and `--primary-hover` for the primary button under the pointer. The gate compares solid colours only: do not put text on a translucent fill (`bg-primary/80`), it cannot see the blend. Components use Tailwind utilities (`bg-card`, `text-muted-foreground`), which read the variables, so changing a colour is one edit and palettes and dark mode need no per-component code.
 
-Lowest ratio of each pair over the five palettes (the build checks all 40 pairs for all 10 combinations):
+Lowest ratio of each pair over the five palettes (the build checks all 43 pairs for all 10 combinations):
 
 | Pair (text / background) | Light | Dark |
 |---|---|---|
@@ -49,6 +49,9 @@ Lowest ratio of each pair over the five palettes (the build checks all 40 pairs 
 | `warning` / `card` | 5.8 | 6.1 |
 | `info` / `card` | 7.0 | 5.3 |
 | `*-soft-foreground` / `*-soft` | 5.1 to 9.8 | 5.9 to 10.5 |
+| `brand-panel-foreground` / `brand-panel` | 6.9 | 6.9 |
+| `brand-panel-muted` / `brand-panel` | 5.8 | 5.8 |
+| `brand-panel-foreground` / `brand-panel-tile` | 5.5 | 5.5 |
 | `ring` / `background` (3:1 needed) | 3.0 | 3.5 |
 | `input` / `card` (3:1 needed) | 3.2 | 3.2 |
 
@@ -82,6 +85,7 @@ Any other value falls back to the default: cookies are user input. The choice is
 | Loading / empty / error | `common/state-panel.tsx` | `role="status"` + `aria-busy`, nothing, `role="alert"` |
 | Document status badge | `common/status-badge.tsx` | Seven statuses of the state machine (ARCHITECTURE section 8) |
 | Theme toggle | `common/theme-toggle.tsx` | `aria-pressed` (none when following the system) and a translated `aria-label` |
+| Sign-in page | `features/login/login-screen.tsx` | Brand panel beside the sign-in card from `lg`, a strip above it below that. The panel uses `brand-panel*`, the same deep shade in light and dark. Language is two links (`LocaleLinks`) that keep `callbackUrl` |
 | Primitives | `ui/{button,badge,input,label,table,skeleton}.tsx` | shadcn style, token colours |
 
 Strings are in `messages/{vi,en}.json` under `Styleguide`, `Status`, `Theme`.

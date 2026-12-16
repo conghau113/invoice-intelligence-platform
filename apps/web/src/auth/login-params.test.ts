@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { safeAlias, safePath } from './login-params';
+import { returnPath, safeAlias, safePath } from './login-params';
 
 describe('safePath', () => {
   it.each(['/dashboard', '/documents/1', '/a-b/c.d'])('keeps %s', (p) =>
@@ -22,4 +22,17 @@ describe('safeAlias', () => {
     'rejects %s',
     (a) => expect(safeAlias(a)).toBeUndefined(),
   );
+});
+
+describe('returnPath', () => {
+  it.each([
+    ['/vi/documents', 'en', '/en/documents'],
+    ['/vi/documents', 'vi', '/vi/documents'],
+    ['/dashboard', 'en', '/en/dashboard'],
+    ['/vi', 'en', '/en'],
+    [undefined, 'vi', '/vi/dashboard'],
+    ['//evil.example', 'vi', '/vi/dashboard'],
+    ['https://evil.example/vi/documents', 'en', '/en/dashboard'],
+    ['/vi//evil.example', 'en', '/en//evil.example'],
+  ])('%s in %s -> %s', (from, locale, to) => expect(returnPath(from, locale)).toBe(to));
 });
