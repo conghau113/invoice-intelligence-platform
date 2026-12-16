@@ -172,6 +172,21 @@
     },
     "scroll-thumb": {
       "$value": "{color.sienna.480}"
+    },
+    "brand-panel": {
+      "$value": "{color.sienna.760}",
+      "$description": "Brand side of the sign-in page (web and Keycloak): the same deep shade in light and dark"
+    },
+    "brand-panel-foreground": {
+      "$value": "{color.white}"
+    },
+    "brand-panel-muted": {
+      "$value": "{color.sienna.105}",
+      "$description": "Secondary text on brand-panel, a solid tint so the contrast gate can check it"
+    },
+    "brand-panel-tile": {
+      "$value": "{color.sienna.680}",
+      "$description": "Square behind an icon on brand-panel"
     }
   }
 }

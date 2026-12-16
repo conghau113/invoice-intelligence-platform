@@ -38,5 +38,8 @@
   ["primary-foreground", "primary-hover", 4.5],
   ["link", "muted", 3],
   ["muted-foreground", "table-row-alt", 4.5],
-  ["muted-foreground", "table-row-hover", 4.5]
+  ["muted-foreground", "table-row-hover", 4.5],
+  ["brand-panel-foreground", "brand-panel", 4.5],
+  ["brand-panel-muted", "brand-panel", 4.5],
+  ["brand-panel-foreground", "brand-panel-tile", 4.5]
 ]

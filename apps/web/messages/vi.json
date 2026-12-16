@@ -39,7 +39,21 @@
     "sample": "MẪU"
   },
   "Login": {
-    "signIn": "Đăng nhập"
+    "title": "Đăng nhập",
+    "hint": "Dùng tài khoản do tổ chức của bạn cấp.",
+    "signIn": "Tiếp tục đăng nhập",
+    "passwordNote": "Mật khẩu được nhập ở trang đăng nhập riêng của hệ thống. Trang này không nhận mật khẩu của bạn.",
+    "failedTitle": "Đăng nhập chưa thành công",
+    "failedHint": "Hãy thử lại. Nếu vẫn lỗi, liên hệ quản trị viên của tổ chức.",
+    "slogan": "Từ hóa đơn đến số liệu đã được kiểm chứng",
+    "intro": "Đọc hóa đơn XML, PDF và ảnh chụp, kiểm tra từng con số trước khi duyệt, rồi hỏi đáp trên dữ liệu đã duyệt.",
+    "extractTitle": "Trích xuất tự động",
+    "extractText": "Người bán, người mua, dòng hàng, thuế GTGT và tổng tiền.",
+    "checkTitle": "Kiểm tra trước khi duyệt",
+    "checkText": "Số tiền, ngày lập và mã số thuế được đối chiếu với quy tắc nghiệp vụ.",
+    "askTitle": "Hỏi đáp có trích dẫn",
+    "askText": "Mỗi câu trả lời dẫn về đúng hóa đơn gốc.",
+    "sampleNote": "Toàn bộ dữ liệu trong hệ thống là dữ liệu mẫu (SAMPLE)."
   },
   "Dashboard": {
     "title": "Bảng điều khiển",

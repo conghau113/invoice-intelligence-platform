@@ -1,19 +1,12 @@
-import { getTranslations } from 'next-intl/server';
-import { LanguageSwitcher } from '@/components/common/language-switcher';
-import { LoginButton } from './login-button';
+import { getLocale } from 'next-intl/server';
+import { returnPath } from '@/auth/login-params';
+import { LoginScreen } from '@/features/login/login-screen';
 
 export default async function LoginPage({
   searchParams,
 }: Readonly<{
-  searchParams: Promise<{ callbackUrl?: string }>;
+  searchParams: Promise<{ callbackUrl?: string; error?: string }>;
 }>) {
-  const { callbackUrl } = await searchParams;
-  const t = await getTranslations('Common');
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-2xl font-semibold">{t('appName')}</h1>
-      <LoginButton callbackUrl={callbackUrl} />
-      <LanguageSwitcher />
-    </main>
-  );
+  const [{ callbackUrl, error }, locale] = await Promise.all([searchParams, getLocale()]);
+  return <LoginScreen callbackUrl={returnPath(callbackUrl, locale)} failed={error !== undefined} />;
 }
