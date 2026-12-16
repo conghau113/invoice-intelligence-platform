@@ -42,7 +42,7 @@ export function ListPageHeader({
             role="progressbar"
             aria-label={refreshingLabel}
             data-testid="list-refreshing"
-            className="h-full w-1/3 animate-pulse rounded-full bg-primary"
+            className="h-full w-1/3 animate-pulse rounded-full bg-link"
           />
         )}
       </div>

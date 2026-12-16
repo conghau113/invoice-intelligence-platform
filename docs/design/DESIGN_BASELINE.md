@@ -1,6 +1,6 @@
 # Design baseline (T1.6b)
 
-One palette, one font pair, one spacing scale, shared patterns. Every business page reuses these; page-specific design is out of scope. Live reference: `/vi/styleguide` and `/en/styleguide` (needs sign-in like every page), source in `apps/web/src/features/styleguide/`.
+One token set (five colour palettes since T9.2), one font pair, one spacing scale, shared patterns. Every business page reuses these; page-specific design is out of scope. Live reference: `/vi/styleguide` and `/en/styleguide` (needs sign-in like every page), source in `apps/web/src/features/styleguide/`.
 
 ## How it was produced
 
@@ -22,28 +22,35 @@ The skill `ui-ux-pro-max` (MIT, `.claude/skills/ui-ux-pro-max/`, one copy) holds
 
 ## Why these colours (criteria, in order)
 
-1. **Contrast first.** WCAG 2.x AA: text 4.5:1, borders and focus ring 3:1. `apps/web/src/styles/contrast.test.ts` reads `tokens.css` and fails the build if any pair drops below it, for light and dark.
-2. **Trust and calm for money screens.** Navy and slate, little saturation; colour is kept for meaning (status), not decoration.
+1. **Contrast first.** WCAG 2.x AA: text 4.5:1, borders and focus ring 3:1. The token build (`packages/design-tokens`) checks every pair in `tokens/contrast-pairs.json` for every palette and mode, and refuses to write `tokens.css` if one drops below it; `pnpm check:tokens` runs it in CI.
+2. **Trust and calm for money screens.** Muted, earthy palettes with little saturation (navy and slate until T9.2); colour is kept for meaning (status), not decoration.
 3. **Meaning is never colour alone.** Each status has a word and an icon (`status-badge.tsx`).
 
-Three values differ from the raw skill palette, for different reasons: (1) "paid green" `#059669` is only 3.8:1 as text on white, so `--success` is `#047857` (5.5:1); we darkened it up front and `contrast.test.ts` has a negative case proving the raw value fails. (2) The input border `#94a3b8` was 2.5:1: this is the one the test actually caught, so `--input` is `#64748b`. (3) `--destructive` is `#b91c1c` instead of `#DC2626`: the raw value passes on the page background (4.6:1) but leaves little margin on tinted surfaces, so it was darkened for headroom, not because a test failed.
+Three values differ from the raw skill palette, for different reasons: (1) "paid green" `#059669` is only 3.8:1 as text on white, so `--success` is `#047857` (5.5:1); we darkened it up front and `contrast.test.ts` (now formula tests only) has a negative case proving the raw value fails. (2) The input border `#94a3b8` was 2.5:1: this is the one the T1.6b contrast test actually caught (that check now lives in `packages/design-tokens`), so `--input` is `#64748b`. (3) `--destructive` is `#b91c1c` instead of `#DC2626`: the raw value passes on the page background (4.6:1) but leaves little margin on tinted surfaces, so it was darkened for headroom, not because a test failed.
 
-## Tokens (`apps/web/src/styles/tokens.css`)
+## Tokens (`packages/design-tokens`, generated into `apps/web/src/styles/tokens.css`)
 
-CSS variables on `:root` (light) and `.dark`. Names follow shadcn (`--background`, `--primary`, `--ring`, `--sidebar-*`) so `components/ui` works unchanged; we add `--success`, `--warning`, `--info` and `-soft` pairs for badges and warnings (T3.4 uses `warning` for low-confidence fields). Components use Tailwind utilities (`bg-card`, `text-muted-foreground`), which read the variables, so changing a colour is one edit and dark mode needs no per-component code.
+Source of truth since T9.1: token files in the shape of the Design Tokens Format Module 2025.10. `tokens/primitives.tokens.json` holds raw values (colours as `{ colorSpace, components, hex }`, layout sizes); `tokens/themes/<palette>.<mode>.tokens.json` maps the semantic names below to primitives by reference (`{color.navy.700}`), no hex. `pnpm tokens:build` writes `tokens.css` (variables and the Tailwind `@theme inline` colour mapping); never edit that file by hand, `pnpm check:tokens` fails when it is stale. To change a colour, change the primitive; to add a semantic name, add it to every theme file and, if it is text or a boundary, a pair to `contrast-pairs.json`. A lint rule in `apps/web` rejects Tailwind palette classes (`bg-slate-500`) and arbitrary colours in any string, and hex or colour functions in `style`; colour names in `style` and classes assembled at runtime are not caught, and `white`/`black` are allowed for the paper-white document viewers.
+
+Five palettes since T9.2, each with a light and a dark mode: Burnt sienna, Golden ochre, **Sage green (default)**, Deep forest, Warm cream. Each palette's six source shades are primitives (`color.<palette>.<step>`, step = 10 x (100 - L*), so a bigger number is darker); every other value of the palette is derived from them, and its `$description` says how (a mix, or a shade moved toward black or white until a pair passes). Status colours (`success`, `warning`, `info`, `destructive`, the `-soft` pairs) and chart colours are shared by all palettes: their meaning must not change with taste. Golden ochre's primary button is a mid-tone with dark text, so its accent-as-text (`--link`, `--sidebar-primary`) is a darker ochre.
+
+CSS variables: the default palette on `:root` and `.dark`, the others on `[data-palette='<id>']` and `.dark[data-palette='<id>']`, plus the dark values again for `.system` inside `@media (prefers-color-scheme: dark)`. Names follow shadcn (`--background`, `--primary`, `--ring`, `--sidebar-*`) so `components/ui` works unchanged; we add `--success`, `--warning`, `--info` and `-soft` pairs for badges and warnings (T3.4 uses `warning` for low-confidence fields), `--link` for the accent where it must read against the page (links, progress bars, the unread dot) and `--primary-hover` for the primary button under the pointer. The gate compares solid colours only: do not put text on a translucent fill (`bg-primary/80`), it cannot see the blend. Components use Tailwind utilities (`bg-card`, `text-muted-foreground`), which read the variables, so changing a colour is one edit and palettes and dark mode need no per-component code.
+
+Lowest ratio of each pair over the five palettes (the build checks all 40 pairs for all 10 combinations):
 
 | Pair (text / background) | Light | Dark |
 |---|---|---|
-| `foreground` / `background` | 17.1 | 15.4 |
-| `primary-foreground` / `primary` | 11.5 | 8.8 |
-| `muted-foreground` / `background` | 7.2 | 8.3 |
-| `destructive` / `background` | 6.2 | 6.8 |
-| `success` / `card` | 5.5 | 9.1 |
-| `warning` / `card` | 5.0 | 10.4 |
-| `info` / `card` | 6.7 | 6.8 |
-| `*-soft-foreground` / `*-soft` | 8.1 to 8.6 | 8.1 to 8.6 |
-| `ring` / `background` (3:1 needed) | 4.9 | 7.4 |
-| `input` / `card` (3:1 needed) | 4.8 | 3.7 |
+| `foreground` / `background` | 11.3 | 13.9 |
+| `primary-foreground` / `primary` | 4.5 | 4.6 |
+| `muted-foreground` / `background` | 5.9 | 6.5 |
+| `link` / `card` | 5.1 | 5.6 |
+| `destructive` / `background` | 5.8 | 6.7 |
+| `success` / `card` | 6.3 | 5.6 |
+| `warning` / `card` | 5.8 | 6.1 |
+| `info` / `card` | 7.0 | 5.3 |
+| `*-soft-foreground` / `*-soft` | 5.1 to 9.8 | 5.9 to 10.5 |
+| `ring` / `background` (3:1 needed) | 3.0 | 3.5 |
+| `input` / `card` (3:1 needed) | 3.2 | 3.2 |
 
 ## Type, spacing, shape
 
@@ -53,7 +60,11 @@ CSS variables on `:root` (light) and `.dark`. Names follow shadcn (`--background
 
 ## Theme
 
-Cookie `theme` = `light` or `dark` (default light). The server reads it in `[locale]/layout.tsx` and puts class `dark` on `<html>`, so there is no flash; `ThemeToggle` flips the class and rewrites the cookie. Any other cookie value is treated as light (`src/lib/theme.ts`). Reading the cookie makes pages render per request.
+Two cookies, read by the server in `[locale]/layout.tsx`, so the first paint is already right (no flash):
+- `theme` = `light`, `dark` or `system` (default light, `src/lib/theme.ts`): class `dark` or `system` on `<html>`. `system` needs no script: the `.system` blocks in `tokens.css` and the `dark` variant in `globals.css` apply inside `@media (prefers-color-scheme: dark)`, and `color-scheme` makes native controls follow.
+- `palette` = one of the five ids (default `sage`, `src/lib/palette.ts`): attribute `data-palette` on `<html>`.
+
+Any other value falls back to the default: cookies are user input. The choice is made on Settings › Appearance (`/settings/appearance`, every signed-in user, stored in the browser only, so it also works on the read-only demo); the header's `ThemeToggle` flips light/dark. Reading the cookies makes pages render per request.
 
 ## Shared patterns (`apps/web/src/components/`)
 
@@ -70,7 +81,7 @@ Cookie `theme` = `light` or `dark` (default light). The server reads it in `[loc
 | Form field | `common/form-field.tsx` | Label `htmlFor`, hint and error linked with `aria-describedby`, `aria-invalid` |
 | Loading / empty / error | `common/state-panel.tsx` | `role="status"` + `aria-busy`, nothing, `role="alert"` |
 | Document status badge | `common/status-badge.tsx` | Seven statuses of the state machine (ARCHITECTURE section 8) |
-| Theme toggle | `common/theme-toggle.tsx` | `aria-pressed` and a translated `aria-label` |
+| Theme toggle | `common/theme-toggle.tsx` | `aria-pressed` (none when following the system) and a translated `aria-label` |
 | Primitives | `ui/{button,badge,input,label,table,skeleton}.tsx` | shadcn style, token colours |
 
 Strings are in `messages/{vi,en}.json` under `Styleguide`, `Status`, `Theme`.
@@ -79,7 +90,7 @@ Strings are in `messages/{vi,en}.json` under `Styleguide`, `Status`, `Theme`.
 
 - The shell (`features/shell/app-shell.tsx`) is exactly one window high and never scrolls itself: top bar, then sidebar and main side by side. Sizes are tokens (`--topbar-height`, `--sidebar-width`, `--sidebar-collapsed-width`, `--page-padding-*`). Scroll owners: sidebar menu, `main` (pages without a table), the table viewport (rows) and the table's horizontal scrollbar strip.
 - The sidebar groups the menu (`Nav.groups`), derives the active item from the route, and collapses to icons; the choice is the cookie `sidebar` (read on the server like `theme`, so no flash). Below `md` the drawer of T1.7 is unchanged.
-- Active navigation uses `--nav-active` (cyan), still told apart by weight and `aria-current`. Table colours are tokens too (`--table-header`, `--table-row-alt`, `--table-row-hover`, `--scroll-*`), all covered by `contrast.test.ts`.
+- Active navigation uses `--nav-active` (cyan), still told apart by weight and `aria-current`. Table colours are tokens too (`--table-header`, `--table-row-alt`, `--table-row-hover`, `--scroll-*`), all covered by the token contrast gate.
 - Default theme stays light (see Decisions); `.dark` is the dark enterprise look of the spec.
 - Not built (no feature behind it): global search, version badge, row checkboxes and bulk menu. Read-only banner shows when `DEMO_READ_ONLY=true`; it informs, the API refuses the writes.
 - Verified in a real browser by `apps/web/e2e/layout-table.spec.ts` (geometry at 0/1/5/many rows, header alignment after sideways scroll, no page-level scroll from 1920x1080 down to 1280x320, collapse, route changes, zoom as CSS viewports).
@@ -94,7 +105,7 @@ Yellow is kept for a reason to doubt the value, so the reviewer can still see wh
 | No confidence | The AI said nothing about this field | Dashed `input` border, same background as an unmarked field | One sentence per card (`NoMetaNote`), plus the control's own description | None |
 | Unmarked | Neither | Default | Legend: unmarked is not verified, confidence is the AI's own rating (`SECURITY.md` section 6) | None; never a "checked" mark |
 
-A dashed frame and words carry the difference, not colour alone. All colours are existing tokens covered by `contrast.test.ts`; `e2e/review.spec.ts` also measures the rendered colours in both themes and that the icon stays off the value in the narrowest cell. Dates in the form show in the interface language and stay ISO 8601 as values (`date-text.ts`): a native `type="date"` follows the browser's language instead.
+A dashed frame and words carry the difference, not colour alone. All colours are existing tokens covered by the token contrast gate; `e2e/review.spec.ts` also measures the rendered colours in both themes and that the icon stays off the value in the narrowest cell. Dates in the form show in the interface language and stay ISO 8601 as values (`date-text.ts`): a native `type="date"` follows the browser's language instead.
 
 ## Accessibility checklist
 

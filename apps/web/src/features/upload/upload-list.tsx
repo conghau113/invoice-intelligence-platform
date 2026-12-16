@@ -80,7 +80,7 @@ export function UploadList({
                 aria-valuenow={item.progress}
                 className="h-2 overflow-hidden rounded-full bg-muted"
               >
-                <div className="h-full bg-primary" style={{ width: `${item.progress}%` }} />
+                <div className="h-full bg-link" style={{ width: `${item.progress}%` }} />
               </div>
             )}
             <p

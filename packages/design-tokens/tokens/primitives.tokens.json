@@ -1,0 +1,1370 @@
+{
+  "$description": "Raw values. Components never use these directly: themes/*.tokens.json map semantic names to them.",
+  "color": {
+    "$type": "color",
+    "white": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "hex": "#ffffff"
+      }
+    },
+    "sienna": {
+      "$description": "Burnt sienna: the 6 shades of the source image and the values derived from them. Step = 10 x (100 - L*), so a bigger number is darker",
+      "40": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9843, 0.9451, 0.9216],
+          "hex": "#fbf1eb"
+        },
+        "$description": "Derived: mix(sienna.105, white, 60% of the second)"
+      },
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9843, 0.9373, 0.9098],
+          "hex": "#fbefe8"
+        },
+        "$description": "Derived: mix(sienna.105, white, 55% of the second)"
+      },
+      "65": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9804, 0.9176, 0.8824],
+          "hex": "#faeae1"
+        },
+        "$description": "Derived: mix(sienna.105, white, 40% of the second)"
+      },
+      "80": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9725, 0.898, 0.8549],
+          "hex": "#f8e5da"
+        },
+        "$description": "Derived: mix(sienna.105, white, 25% of the second)"
+      },
+      "105": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9647, 0.8627, 0.8039],
+          "hex": "#f6dccd"
+        },
+        "$description": "Burnt sienna: shade 6 of 6 from the source palette image (1 = darkest)"
+      },
+      "150": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9412, 0.8078, 0.7373],
+          "hex": "#f0cebc"
+        },
+        "$description": "Derived: mix(sienna.230, white, 35% of the second)"
+      },
+      "230": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9098, 0.702, 0.5961],
+          "hex": "#e8b398"
+        },
+        "$description": "Burnt sienna: shade 5 of 6 from the source palette image (1 = darkest)"
+      },
+      "290": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8706, 0.6235, 0.5137],
+          "hex": "#de9f83"
+        },
+        "$description": "Derived: sienna.360 moved 20% toward white, away from its text (primary button hover)"
+      },
+      "360": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8392, 0.5294, 0.3922],
+          "hex": "#d68764"
+        },
+        "$description": "Burnt sienna: shade 4 of 6 from the source palette image (1 = darkest)"
+      },
+      "480": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7608, 0.3765, 0.2275],
+          "hex": "#c2603a"
+        },
+        "$description": "Burnt sienna: shade 3 of 6 from the source palette image (1 = darkest)"
+      },
+      "625": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5608, 0.2588, 0.1216],
+          "hex": "#8f421f"
+        },
+        "$description": "Burnt sienna: shade 2 of 6 from the source palette image (1 = darkest)"
+      },
+      "680": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4549, 0.2353, 0.1451],
+          "hex": "#743c25"
+        },
+        "$description": "Derived: mix(sienna.480, sienna.860, 55% of the second)"
+      },
+      "681": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4784, 0.2196, 0.102],
+          "hex": "#7a381a"
+        },
+        "$description": "Derived: sienna.625 moved 15% toward black, away from its text (primary button hover)"
+      },
+      "695": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3608, 0.2588, 0.2196],
+          "hex": "#5c4238"
+        },
+        "$description": "Derived: mix(sienna.760, #5b5b5b, 50% of the second)"
+      },
+      "730": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4, 0.1961, 0.102],
+          "hex": "#66321a"
+        },
+        "$description": "Derived: mix(sienna.625, sienna.860, 45% of the second)"
+      },
+      "760": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3686, 0.1647, 0.0784],
+          "hex": "#5e2a14"
+        },
+        "$description": "Burnt sienna: shade 1 of 6 from the source palette image (1 = darkest)"
+      },
+      "765": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.349, 0.1725, 0.0941],
+          "hex": "#592c18"
+        },
+        "$description": "Derived: mix(sienna.625, sienna.860, 60% of the second)"
+      },
+      "790": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3255, 0.1451, 0.0706],
+          "hex": "#532512"
+        },
+        "$description": "Derived: sienna.760 moved 12% toward black to reach 4.5:1 on sienna.360"
+      },
+      "840": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2392, 0.1255, 0.0706],
+          "hex": "#3d2012"
+        },
+        "$description": "Derived: mix(sienna.625, sienna.920, 75% of the second)"
+      },
+      "860": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2078, 0.1176, 0.0784],
+          "hex": "#351e14"
+        },
+        "$description": "Derived: mix(sienna.760, #141414, 55% of the second)"
+      },
+      "865": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2039, 0.1098, 0.0706],
+          "hex": "#341c12"
+        },
+        "$description": "Derived: mix(sienna.760, #111111, 55% of the second)"
+      },
+      "890": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1725, 0.098, 0.0667],
+          "hex": "#2c1911"
+        },
+        "$description": "Derived: mix(sienna.860, sienna.920, 50% of the second)"
+      },
+      "920": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1333, 0.0784, 0.0549],
+          "hex": "#22140e"
+        },
+        "$description": "Derived: mix(sienna.760, #0b0b0b, 72% of the second)"
+      }
+    },
+    "ochre": {
+      "$description": "Golden ochre: the 6 shades of the source image and the values derived from them. Step = 10 x (100 - L*), so a bigger number is darker",
+      "25": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9922, 0.9686, 0.9294],
+          "hex": "#fdf7ed"
+        },
+        "$description": "Derived: mix(ochre.65, white, 60% of the second)"
+      },
+      "30": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9922, 0.9647, 0.9216],
+          "hex": "#fdf6eb"
+        },
+        "$description": "Derived: mix(ochre.65, white, 55% of the second)"
+      },
+      "40": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9882, 0.9529, 0.8941],
+          "hex": "#fcf3e4"
+        },
+        "$description": "Derived: mix(ochre.65, white, 40% of the second)"
+      },
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9843, 0.9412, 0.8667],
+          "hex": "#fbf0dd"
+        },
+        "$description": "Derived: mix(ochre.65, white, 25% of the second)"
+      },
+      "65": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9804, 0.9216, 0.8235],
+          "hex": "#faebd2"
+        },
+        "$description": "Golden ochre: shade 6 of 6 from the source palette image (1 = darkest)"
+      },
+      "90": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9686, 0.8902, 0.7569],
+          "hex": "#f7e3c1"
+        },
+        "$description": "Derived: mix(ochre.135, white, 35% of the second)"
+      },
+      "135": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9529, 0.8314, 0.6275],
+          "hex": "#f3d4a0"
+        },
+        "$description": "Golden ochre: shade 5 of 6 from the source palette image (1 = darkest)"
+      },
+      "180": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9373, 0.7765, 0.5451],
+          "hex": "#efc68b"
+        },
+        "$description": "Derived: ochre.220 moved 20% toward white, away from its text (primary button hover)"
+      },
+      "220": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9216, 0.7216, 0.4314],
+          "hex": "#ebb86e"
+        },
+        "$description": "Golden ochre: shade 4 of 6 from the source palette image (1 = darkest)"
+      },
+      "240": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.902, 0.702, 0.3882],
+          "hex": "#e6b363"
+        },
+        "$description": "Derived: ochre.295 moved 20% toward white, away from its text (primary button hover)"
+      },
+      "295": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8784, 0.6275, 0.2353],
+          "hex": "#e0a03c"
+        },
+        "$description": "Golden ochre: shade 3 of 6 from the source palette image (1 = darkest)"
+      },
+      "385": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7569, 0.5412, 0.2039],
+          "hex": "#c18a34"
+        },
+        "$description": "Derived: ochre.295 moved 14% toward black to reach 3:1 on white"
+      },
+      "415": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7216, 0.5137, 0.1922],
+          "hex": "#b88331"
+        },
+        "$description": "Derived: ochre.295 moved 18% toward black to reach 3:1 on ochre.30, white"
+      },
+      "440": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6863, 0.4902, 0.1843],
+          "hex": "#af7d2f"
+        },
+        "$description": "Derived: ochre.295 moved 22% toward black to reach 3:1 on ochre.65"
+      },
+      "485": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.651, 0.4353, 0.1098],
+          "hex": "#a66f1c"
+        },
+        "$description": "Golden ochre: shade 2 of 6 from the source palette image (1 = darkest)"
+      },
+      "510": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5961, 0.4275, 0.1608],
+          "hex": "#986d29"
+        },
+        "$description": "Derived: ochre.295 moved 32% toward black to reach 4.5:1 on white"
+      },
+      "535": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5608, 0.4, 0.149],
+          "hex": "#8f6626"
+        },
+        "$description": "Derived: ochre.295 moved 36% toward black to reach 4.5:1 on ochre.30, white"
+      },
+      "570": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5216, 0.3725, 0.1451],
+          "hex": "#855f25"
+        },
+        "$description": "Derived: mix(ochre.295, ochre.815, 55% of the second)"
+      },
+      "630": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4627, 0.3137, 0.0941],
+          "hex": "#765018"
+        },
+        "$description": "Derived: mix(ochre.485, ochre.815, 45% of the second)"
+      },
+      "645": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3882, 0.3137, 0.2118],
+          "hex": "#635036"
+        },
+        "$description": "Derived: mix(ochre.675, #5b5b5b, 50% of the second)"
+      },
+      "675": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4196, 0.2706, 0.0627],
+          "hex": "#6b4510"
+        },
+        "$description": "Golden ochre: shade 1 of 6 from the source palette image (1 = darkest)"
+      },
+      "676": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4, 0.2745, 0.0863],
+          "hex": "#664616"
+        },
+        "$description": "Derived: mix(ochre.485, ochre.815, 60% of the second)"
+      },
+      "725": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3529, 0.2275, 0.051],
+          "hex": "#5a3a0d"
+        },
+        "$description": "Derived: ochre.675 moved 16% toward black to reach 4.5:1 on ochre.295"
+      },
+      "780": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2745, 0.1882, 0.0627],
+          "hex": "#463010"
+        },
+        "$description": "Derived: mix(ochre.485, ochre.895, 75% of the second)"
+      },
+      "810": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.251, 0.1608, 0.0392],
+          "hex": "#40290a"
+        },
+        "$description": "Derived: ochre.675 moved 40% toward black to reach 4.5:1 on ochre.385"
+      },
+      "815": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2314, 0.1647, 0.0706],
+          "hex": "#3b2a12"
+        },
+        "$description": "Derived: mix(ochre.675, #141414, 55% of the second)"
+      },
+      "825": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2275, 0.1569, 0.0667],
+          "hex": "#3a2811"
+        },
+        "$description": "Derived: mix(ochre.675, #111111, 55% of the second)"
+      },
+      "855": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1882, 0.1333, 0.0588],
+          "hex": "#30220f"
+        },
+        "$description": "Derived: mix(ochre.815, ochre.895, 50% of the second)"
+      },
+      "895": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.149, 0.1059, 0.0471],
+          "hex": "#261b0c"
+        },
+        "$description": "Derived: mix(ochre.675, #0b0b0b, 72% of the second)"
+      }
+    },
+    "sage": {
+      "$description": "Sage green: the 6 shades of the source image and the values derived from them. Step = 10 x (100 - L*), so a bigger number is darker",
+      "30": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9608, 0.9686, 0.9451],
+          "hex": "#f5f7f1"
+        },
+        "$description": "Derived: mix(sage.75, white, 60% of the second)"
+      },
+      "35": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.9647, 0.9373],
+          "hex": "#f4f6ef"
+        },
+        "$description": "Derived: mix(sage.75, white, 55% of the second)"
+      },
+      "45": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9412, 0.9529, 0.9176],
+          "hex": "#f0f3ea"
+        },
+        "$description": "Derived: mix(sage.75, white, 40% of the second)"
+      },
+      "60": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9255, 0.9412, 0.898],
+          "hex": "#ecf0e5"
+        },
+        "$description": "Derived: mix(sage.75, white, 25% of the second)"
+      },
+      "75": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.902, 0.9216, 0.8627],
+          "hex": "#e6ebdc"
+        },
+        "$description": "Sage green: shade 6 of 6 from the source palette image (1 = darkest)"
+      },
+      "115": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8588, 0.8824, 0.8118],
+          "hex": "#dbe1cf"
+        },
+        "$description": "Derived: mix(sage.175, white, 35% of the second)"
+      },
+      "175": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7843, 0.8196, 0.7098],
+          "hex": "#c8d1b5"
+        },
+        "$description": "Sage green: shade 5 of 6 from the source palette image (1 = darkest)"
+      },
+      "225": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7294, 0.7686, 0.6471],
+          "hex": "#bac4a5"
+        },
+        "$description": "Derived: sage.280 moved 20% toward white, away from its text (primary button hover)"
+      },
+      "280": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6627, 0.7098, 0.5608],
+          "hex": "#a9b58f"
+        },
+        "$description": "Sage green: shade 4 of 6 from the source palette image (1 = darkest)"
+      },
+      "385": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5412, 0.6039, 0.4196],
+          "hex": "#8a9a6b"
+        },
+        "$description": "Sage green: shade 3 of 6 from the source palette image (1 = darkest)"
+      },
+      "410": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5176, 0.5804, 0.4039],
+          "hex": "#849467"
+        },
+        "$description": "Derived: sage.385 moved 4% toward black to reach 3:1 on sage.35, white"
+      },
+      "445": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4863, 0.5451, 0.3765],
+          "hex": "#7c8b60"
+        },
+        "$description": "Derived: sage.385 moved 10% toward black to reach 3:1 on sage.75"
+      },
+      "555": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3725, 0.4314, 0.2745],
+          "hex": "#5f6e46"
+        },
+        "$description": "Sage green: shade 2 of 6 from the source palette image (1 = darkest)"
+      },
+      "620": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3176, 0.3686, 0.2353],
+          "hex": "#515e3c"
+        },
+        "$description": "Derived: sage.555 moved 15% toward black, away from its text (primary button hover)"
+      },
+      "625": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3255, 0.3608, 0.251],
+          "hex": "#535c40"
+        },
+        "$description": "Derived: mix(sage.385, sage.835, 55% of the second)"
+      },
+      "670": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2941, 0.3137, 0.2588],
+          "hex": "#4b5042"
+        },
+        "$description": "Derived: mix(sage.725, #5b5b5b, 50% of the second)"
+      },
+      "680": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2706, 0.3098, 0.2039],
+          "hex": "#454f34"
+        },
+        "$description": "Derived: mix(sage.555, sage.835, 45% of the second)"
+      },
+      "720": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2392, 0.2706, 0.1765],
+          "hex": "#3d452d"
+        },
+        "$description": "Derived: mix(sage.555, sage.835, 60% of the second)"
+      },
+      "725": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2314, 0.2667, 0.1608],
+          "hex": "#3b4429"
+        },
+        "$description": "Sage green: shade 1 of 6 from the source palette image (1 = darkest)"
+      },
+      "810": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1647, 0.1882, 0.1255],
+          "hex": "#2a3020"
+        },
+        "$description": "Derived: mix(sage.555, sage.910, 75% of the second)"
+      },
+      "835": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.149, 0.1647, 0.1137],
+          "hex": "#262a1d"
+        },
+        "$description": "Derived: mix(sage.725, #141414, 55% of the second)"
+      },
+      "845": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1412, 0.1569, 0.1098],
+          "hex": "#24281c"
+        },
+        "$description": "Derived: mix(sage.725, #111111, 55% of the second)"
+      },
+      "875": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1216, 0.1333, 0.0941],
+          "hex": "#1f2218"
+        },
+        "$description": "Derived: mix(sage.835, sage.910, 50% of the second)"
+      },
+      "910": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0941, 0.1059, 0.0745],
+          "hex": "#181b13"
+        },
+        "$description": "Derived: mix(sage.725, #0b0b0b, 72% of the second)"
+      }
+    },
+    "forest": {
+      "$description": "Deep forest: the 6 shades of the source image and the values derived from them. Step = 10 x (100 - L*), so a bigger number is darker",
+      "45": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9333, 0.9529, 0.9412],
+          "hex": "#eef3f0"
+        },
+        "$description": "Derived: mix(forest.205, white, 77% of the second)"
+      },
+      "80": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8824, 0.9176, 0.898],
+          "hex": "#e1eae5"
+        },
+        "$description": "Derived: mix(forest.205, white, 60% of the second)"
+      },
+      "120": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8275, 0.8745, 0.851],
+          "hex": "#d3dfd9"
+        },
+        "$description": "Derived: mix(forest.205, white, 40% of the second)"
+      },
+      "155": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7843, 0.8431, 0.8118],
+          "hex": "#c8d7cf"
+        },
+        "$description": "Derived: mix(forest.205, white, 25% of the second)"
+      },
+      "205": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7098, 0.7922, 0.749],
+          "hex": "#b5cabf"
+        },
+        "$description": "Deep forest: shade 6 of 6 from the source palette image (1 = darkest)"
+      },
+      "240": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6745, 0.7529, 0.7137],
+          "hex": "#acc0b6"
+        },
+        "$description": "Derived: mix(forest.375, white, 35% of the second)"
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6, 0.6941, 0.6471],
+          "hex": "#99b1a5"
+        },
+        "$description": "Derived: forest.375 moved 20% toward white, away from its text (primary button hover)"
+      },
+      "375": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.498, 0.6196, 0.5569],
+          "hex": "#7f9e8e"
+        },
+        "$description": "Deep forest: shade 5 of 6 from the source palette image (1 = darkest)"
+      },
+      "545": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3216, 0.451, 0.3882],
+          "hex": "#527363"
+        },
+        "$description": "Derived: forest.555 moved 2% toward white to reach 3:1 on forest.875"
+      },
+      "555": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3059, 0.4392, 0.3765],
+          "hex": "#4e7060"
+        },
+        "$description": "Deep forest: shade 4 of 6 from the source palette image (1 = darkest)"
+      },
+      "710": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1843, 0.2902, 0.2275],
+          "hex": "#2f4a3a"
+        },
+        "$description": "Deep forest: shade 3 of 6 from the source palette image (1 = darkest)"
+      },
+      "745": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2118, 0.2431, 0.2275],
+          "hex": "#363e3a"
+        },
+        "$description": "Derived: mix(forest.890, #5b5b5b, 50% of the second)"
+      },
+      "755": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1569, 0.2471, 0.1922],
+          "hex": "#283f31"
+        },
+        "$description": "Derived: forest.710 moved 15% toward black, away from its text (primary button hover)"
+      },
+      "810": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1176, 0.2, 0.1529],
+          "hex": "#1e3327"
+        },
+        "$description": "Deep forest: shade 2 of 6 from the source palette image (1 = darkest)"
+      },
+      "820": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1255, 0.1843, 0.149],
+          "hex": "#202f26"
+        },
+        "$description": "Derived: mix(forest.710, forest.920, 55% of the second)"
+      },
+      "860": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.098, 0.1529, 0.1216],
+          "hex": "#19271f"
+        },
+        "$description": "Derived: mix(forest.810, forest.920, 45% of the second)"
+      },
+      "875": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0902, 0.1373, 0.1137],
+          "hex": "#17231d"
+        },
+        "$description": "Derived: mix(forest.810, forest.920, 60% of the second)"
+      },
+      "890": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0706, 0.1255, 0.098],
+          "hex": "#122019"
+        },
+        "$description": "Deep forest: shade 1 of 6 from the source palette image (1 = darkest)"
+      },
+      "920": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0745, 0.098, 0.0863],
+          "hex": "#131916"
+        },
+        "$description": "Derived: mix(forest.890, #141414, 55% of the second)"
+      },
+      "921": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0667, 0.102, 0.0824],
+          "hex": "#111a15"
+        },
+        "$description": "Derived: mix(forest.810, forest.955, 75% of the second)"
+      },
+      "925": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0667, 0.0941, 0.0824],
+          "hex": "#111815"
+        },
+        "$description": "Derived: mix(forest.890, #111111, 55% of the second)"
+      },
+      "940": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0627, 0.0824, 0.0706],
+          "hex": "#101512"
+        },
+        "$description": "Derived: mix(forest.920, forest.955, 50% of the second)"
+      },
+      "955": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.051, 0.0667, 0.0588],
+          "hex": "#0d110f"
+        },
+        "$description": "Derived: mix(forest.890, #0b0b0b, 72% of the second)"
+      }
+    },
+    "cream": {
+      "$description": "Warm cream: the 6 shades of the source image and the values derived from them. Step = 10 x (100 - L*), so a bigger number is darker",
+      "15": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9922, 0.9843, 0.9647],
+          "hex": "#fdfbf6"
+        },
+        "$description": "Derived: mix(cream.30, white, 55% of the second)"
+      },
+      "16": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9922, 0.9843, 0.9686],
+          "hex": "#fdfbf7"
+        },
+        "$description": "Derived: mix(cream.30, white, 60% of the second)"
+      },
+      "17": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9922, 0.9804, 0.9569],
+          "hex": "#fdfaf4"
+        },
+        "$description": "Derived: mix(cream.30, white, 40% of the second)"
+      },
+      "25": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9882, 0.9725, 0.9451],
+          "hex": "#fcf8f1"
+        },
+        "$description": "Derived: mix(cream.30, white, 25% of the second)"
+      },
+      "30": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9843, 0.9647, 0.9255],
+          "hex": "#fbf6ec"
+        },
+        "$description": "Warm cream: shade 6 of 6 from the source palette image (1 = darkest)"
+      },
+      "45": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9725, 0.9451, 0.902],
+          "hex": "#f8f1e6"
+        },
+        "$description": "Derived: mix(cream.70, white, 35% of the second)"
+      },
+      "70": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.9137, 0.8471],
+          "hex": "#f4e9d8"
+        },
+        "$description": "Warm cream: shade 5 of 6 from the source palette image (1 = darkest)"
+      },
+      "110": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9176, 0.8706, 0.7882],
+          "hex": "#eadec9"
+        },
+        "$description": "Derived: cream.140 moved 20% toward white, away from its text (primary button hover)"
+      },
+      "140": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.898, 0.8392, 0.7373],
+          "hex": "#e5d6bc"
+        },
+        "$description": "Warm cream: shade 4 of 6 from the source palette image (1 = darkest)"
+      },
+      "235": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8039, 0.7333, 0.6196],
+          "hex": "#cdbb9e"
+        },
+        "$description": "Warm cream: shade 3 of 6 from the source palette image (1 = darkest)"
+      },
+      "375": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6588, 0.5804, 0.4706],
+          "hex": "#a89478"
+        },
+        "$description": "Warm cream: shade 2 of 6 from the source palette image (1 = darkest)"
+      },
+      "405": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6118, 0.5569, 0.4706],
+          "hex": "#9c8e78"
+        },
+        "$description": "Derived: cream.235 moved 24% toward black to reach 3:1 on cream.15, white"
+      },
+      "420": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5961, 0.5412, 0.4588],
+          "hex": "#988a75"
+        },
+        "$description": "Derived: cream.235 moved 26% toward black to reach 3:1 on cream.30"
+      },
+      "505": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5059, 0.4549, 0.3804],
+          "hex": "#817461"
+        },
+        "$description": "Derived: mix(cream.235, cream.755, 55% of the second)"
+      },
+      "540": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4784, 0.4196, 0.3412],
+          "hex": "#7a6b57"
+        },
+        "$description": "Derived: mix(cream.375, cream.755, 45% of the second)"
+      },
+      "555": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4784, 0.4, 0.3137],
+          "hex": "#7a6650"
+        },
+        "$description": "Warm cream: shade 1 of 6 from the source palette image (1 = darkest)"
+      },
+      "585": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4157, 0.3765, 0.3373],
+          "hex": "#6a6056"
+        },
+        "$description": "Derived: mix(cream.555, #5b5b5b, 50% of the second)"
+      },
+      "595": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4196, 0.3647, 0.298],
+          "hex": "#6b5d4c"
+        },
+        "$description": "Derived: mix(cream.375, cream.755, 60% of the second)"
+      },
+      "605": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4196, 0.3529, 0.2745],
+          "hex": "#6b5a46"
+        },
+        "$description": "Derived: cream.555 moved 12% toward black to reach 4.5:1 on cream.140"
+      },
+      "620": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4078, 0.3412, 0.2667],
+          "hex": "#685744"
+        },
+        "$description": "Derived: cream.555 moved 15% toward black, away from its text (primary button hover)"
+      },
+      "720": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2902, 0.251, 0.2039],
+          "hex": "#4a4034"
+        },
+        "$description": "Derived: mix(cream.375, cream.855, 75% of the second)"
+      },
+      "755": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2588, 0.2235, 0.1843],
+          "hex": "#42392f"
+        },
+        "$description": "Derived: mix(cream.555, #141414, 55% of the second)"
+      },
+      "765": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.251, 0.2157, 0.1765],
+          "hex": "#40372d"
+        },
+        "$description": "Derived: mix(cream.555, #111111, 55% of the second)"
+      },
+      "805": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2118, 0.1804, 0.149],
+          "hex": "#362e26"
+        },
+        "$description": "Derived: mix(cream.755, cream.855, 50% of the second)"
+      },
+      "855": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1647, 0.1412, 0.1176],
+          "hex": "#2a241e"
+        },
+        "$description": "Derived: mix(cream.555, #0b0b0b, 72% of the second)"
+      }
+    },
+    "success": {
+      "$description": "Success / approved, shared by every palette",
+      "85": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8627, 0.9216, 0.8667],
+          "hex": "#dcebdd"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8118, 0.9137, 0.8471],
+          "hex": "#cfe9d8"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      },
+      "255": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4863, 0.7804, 0.6039],
+          "hex": "#7cc79a"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      },
+      "595": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1843, 0.4196, 0.2706],
+          "hex": "#2f6b45"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "725": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1137, 0.2902, 0.1804],
+          "hex": "#1d4a2e"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "780": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1216, 0.2275, 0.1647],
+          "hex": "#1f3a2a"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      }
+    },
+    "warning": {
+      "$description": "Warning / needs review, shared by every palette",
+      "80": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9725, 0.9059, 0.7686],
+          "hex": "#f8e7c4"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "90": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9725, 0.8902, 0.7412],
+          "hex": "#f8e3bd"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      },
+      "230": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9137, 0.7137, 0.3725],
+          "hex": "#e9b65f"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      },
+      "570": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5804, 0.3412, 0.0353],
+          "hex": "#945709"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "720": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3725, 0.2275, 0.0235],
+          "hex": "#5f3a06"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "785": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2706, 0.1882, 0.0588],
+          "hex": "#45300f"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      }
+    },
+    "info": {
+      "$description": "Info / processing, shared by every palette",
+      "85": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8667, 0.9098, 0.9529],
+          "hex": "#dde8f3"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "95": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8392, 0.898, 0.9608],
+          "hex": "#d6e5f5"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      },
+      "275": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5529, 0.7137, 0.8902],
+          "hex": "#8db6e3"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      },
+      "625": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1843, 0.3569, 0.5412],
+          "hex": "#2f5b8a"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "740": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1216, 0.2471, 0.3882],
+          "hex": "#1f3f63"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "805": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1137, 0.1882, 0.2784],
+          "hex": "#1d3047"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      }
+    },
+    "danger": {
+      "$description": "Destructive and errors, shared by every palette",
+      "105": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9647, 0.8627, 0.8392],
+          "hex": "#f6dcd6"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "120": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9725, 0.8392, 0.8039],
+          "hex": "#f8d6cd"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9529, 0.5686, 0.4863],
+          "hex": "#f3917c"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      },
+      "605": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7059, 0.1373, 0.0941],
+          "hex": "#b42318"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "755": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4314, 0.1137, 0.0706],
+          "hex": "#6e1d12"
+        },
+        "$description": "Status colour shared by every palette (light mode)"
+      },
+      "820": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2902, 0.1216, 0.0902],
+          "hex": "#4a1f17"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      },
+      "945": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.102, 0.0588, 0.0471],
+          "hex": "#1a0f0c"
+        },
+        "$description": "Status colour shared by every palette (dark mode)"
+      }
+    },
+    "chart": {
+      "$description": "Chart series, shared by every palette (contrast pairs come with the dashboard)",
+      "195": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9843, 0.749, 0.1412],
+          "hex": "#fbbf24"
+        },
+        "$description": "Chart series 4 (dark), same in every palette"
+      },
+      "240": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2039, 0.8275, 0.6],
+          "hex": "#34d399"
+        },
+        "$description": "Chart series 3 (dark), same in every palette"
+      },
+      "275": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5765, 0.7059, 0.8784],
+          "hex": "#93b4e0"
+        },
+        "$description": "Chart series 1 (dark), same in every palette"
+      },
+      "335": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3765, 0.6471, 0.9804],
+          "hex": "#60a5fa"
+        },
+        "$description": "Chart series 2 (dark), same in every palette"
+      },
+      "336": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5804, 0.6392, 0.7216],
+          "hex": "#94a3b8"
+        },
+        "$description": "Chart series 5 (dark), same in every palette"
+      },
+      "515": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3922, 0.4549, 0.5451],
+          "hex": "#64748b"
+        },
+        "$description": "Chart series 5 (light), same in every palette"
+      },
+      "530": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7059, 0.3255, 0.0353],
+          "hex": "#b45309"
+        },
+        "$description": "Chart series 4 (light), same in every palette"
+      },
+      "540": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1451, 0.3882, 0.9216],
+          "hex": "#2563eb"
+        },
+        "$description": "Chart series 2 (light), same in every palette"
+      },
+      "555": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0157, 0.4706, 0.3412],
+          "hex": "#047857"
+        },
+        "$description": "Chart series 3 (light), same in every palette"
+      },
+      "760": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1176, 0.2275, 0.3725],
+          "hex": "#1e3a5f"
+        },
+        "$description": "Chart series 1 (light), same in every palette"
+      }
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "radius": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$description": "Corner radius; globals.css derives the Tailwind radius scale from it"
+    },
+    "row-height": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      },
+      "$description": "Compact table row"
+    },
+    "content-max": {
+      "$value": {
+        "value": 80,
+        "unit": "rem"
+      },
+      "$description": "Readable page width"
+    },
+    "topbar-height": {
+      "$value": {
+        "value": 3.5,
+        "unit": "rem"
+      },
+      "$description": "App shell sizes (docs/ui/UI_LAYOUT_SPEC.md): from here, never from page content"
+    },
+    "sidebar-width": {
+      "$value": {
+        "value": 16,
+        "unit": "rem"
+      }
+    },
+    "sidebar-collapsed-width": {
+      "$value": {
+        "value": 4.5,
+        "unit": "rem"
+      }
+    },
+    "page-padding-x": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "page-padding-top": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    }
+  }
+}

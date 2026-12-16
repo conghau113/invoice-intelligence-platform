@@ -101,7 +101,7 @@ export function BellMenu() {
               <span
                 aria-hidden
                 data-testid="notification-badge"
-                className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] leading-none font-semibold text-white"
+                className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] leading-none font-semibold text-destructive-foreground"
               >
                 {badgeText(unread)}
               </span>
@@ -188,7 +188,7 @@ function NotificationItem({ n, onOpen }: Readonly<{ n: Notification; onOpen: () 
         aria-hidden
         className={cn(
           'mt-1.5 size-2 flex-none rounded-full',
-          unread ? 'bg-primary' : 'bg-transparent',
+          unread ? 'bg-link' : 'bg-transparent',
         )}
       />
       <span className="flex min-w-0 flex-col gap-0.5">

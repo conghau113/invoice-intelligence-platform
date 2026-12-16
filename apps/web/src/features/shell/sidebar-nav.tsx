@@ -1,6 +1,14 @@
 'use client';
 
-import { BarChart3, FileText, MessageSquare, Upload, Users, type LucideIcon } from 'lucide-react';
+import {
+  BarChart3,
+  FileText,
+  MessageSquare,
+  Palette,
+  Upload,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import type { NavGroupId, NavItem } from './nav-items';
@@ -13,6 +21,7 @@ const ICONS: Record<NavItem['id'], LucideIcon> = {
   ask: MessageSquare,
   insights: BarChart3,
   members: Users,
+  appearance: Palette,
 };
 
 export type SidebarEntry = Pick<NavItem, 'id' | 'href'> & { label: string };

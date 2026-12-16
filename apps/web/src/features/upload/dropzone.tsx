@@ -32,7 +32,7 @@ export function Dropzone({ onFiles }: Readonly<{ onFiles: (files: File[]) => voi
       onDrop={onDrop}
       className={cn(
         'flex flex-col items-center gap-3 rounded-lg border-2 border-dashed bg-card p-8 text-center transition-colors',
-        over && 'border-primary bg-muted',
+        over && 'border-link bg-muted',
       )}
     >
       <UploadCloud aria-hidden className="size-8 text-muted-foreground" />

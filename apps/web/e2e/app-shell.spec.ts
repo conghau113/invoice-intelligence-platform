@@ -11,7 +11,8 @@ test.describe('app shell', () => {
     page,
   }) => {
     await login(page, 'viewer');
-    for (const id of ['documents', 'ask', 'insights']) await expect(nav(page, id)).toBeVisible();
+    for (const id of ['documents', 'ask', 'insights', 'appearance'])
+      await expect(nav(page, id)).toBeVisible();
     for (const id of ['upload', 'members']) await expect(nav(page, id)).toHaveCount(0);
     await expect(page.getByTestId('tenant')).toHaveText('globex');
     await expect(page.getByTestId('tenant-switcher')).toHaveCount(0);
@@ -26,9 +27,9 @@ test.describe('app shell', () => {
     await expect(nav(page, 'members')).toHaveCount(0);
   });
 
-  test('4. admin: all five items, tenant acme', async ({ page }) => {
+  test('4. admin: all six items, tenant acme', async ({ page }) => {
     await login(page, 'admin');
-    for (const id of ['documents', 'upload', 'ask', 'insights', 'members'])
+    for (const id of ['documents', 'upload', 'ask', 'insights', 'members', 'appearance'])
       await expect(nav(page, id)).toBeVisible();
     await expect(page.getByTestId('tenant')).toHaveText('acme');
   });

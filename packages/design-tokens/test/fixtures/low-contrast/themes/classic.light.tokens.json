@@ -1,0 +1,11 @@
+{
+  "theme": {
+    "$type": "color",
+    "foreground": {
+      "$value": "{color.grey.300}"
+    },
+    "background": {
+      "$value": "{color.white}"
+    }
+  }
+}
