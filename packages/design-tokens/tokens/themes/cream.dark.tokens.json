@@ -1,0 +1,168 @@
+{
+  "$description": "Warm cream, dark mode. Semantic names only; every value is a reference.",
+  "theme": {
+    "$type": "color",
+    "background": {
+      "$value": "{color.cream.855}"
+    },
+    "foreground": {
+      "$value": "{color.cream.17}"
+    },
+    "card": {
+      "$value": "{color.cream.755}"
+    },
+    "card-foreground": {
+      "$value": "{color.cream.17}"
+    },
+    "popover": {
+      "$value": "{color.cream.755}"
+    },
+    "popover-foreground": {
+      "$value": "{color.cream.17}"
+    },
+    "primary": {
+      "$value": "{color.cream.140}"
+    },
+    "primary-foreground": {
+      "$value": "{color.cream.605}"
+    },
+    "primary-hover": {
+      "$value": "{color.cream.110}"
+    },
+    "secondary": {
+      "$value": "{color.cream.595}"
+    },
+    "secondary-foreground": {
+      "$value": "{color.cream.17}"
+    },
+    "muted": {
+      "$value": "{color.cream.720}"
+    },
+    "muted-foreground": {
+      "$value": "{color.cream.70}"
+    },
+    "accent": {
+      "$value": "{color.cream.540}"
+    },
+    "accent-foreground": {
+      "$value": "{color.cream.30}"
+    },
+    "destructive": {
+      "$value": "{color.danger.300}"
+    },
+    "destructive-foreground": {
+      "$value": "{color.danger.945}"
+    },
+    "border": {
+      "$value": "{color.cream.505}"
+    },
+    "input": {
+      "$value": "{color.cream.140}"
+    },
+    "ring": {
+      "$value": "{color.cream.140}"
+    },
+    "link": {
+      "$value": "{color.cream.140}"
+    },
+    "success": {
+      "$value": "{color.success.255}"
+    },
+    "success-soft": {
+      "$value": "{color.success.780}"
+    },
+    "success-soft-foreground": {
+      "$value": "{color.success.100}"
+    },
+    "warning": {
+      "$value": "{color.warning.230}"
+    },
+    "warning-soft": {
+      "$value": "{color.warning.785}"
+    },
+    "warning-soft-foreground": {
+      "$value": "{color.warning.90}"
+    },
+    "info": {
+      "$value": "{color.info.275}"
+    },
+    "info-soft": {
+      "$value": "{color.info.805}"
+    },
+    "info-soft-foreground": {
+      "$value": "{color.info.95}"
+    },
+    "danger-soft": {
+      "$value": "{color.danger.820}"
+    },
+    "danger-soft-foreground": {
+      "$value": "{color.danger.120}"
+    },
+    "neutral-soft": {
+      "$value": "{color.cream.595}"
+    },
+    "neutral-soft-foreground": {
+      "$value": "{color.cream.30}"
+    },
+    "sidebar": {
+      "$value": "{color.cream.755}"
+    },
+    "sidebar-foreground": {
+      "$value": "{color.cream.17}"
+    },
+    "sidebar-primary": {
+      "$value": "{color.cream.140}"
+    },
+    "sidebar-primary-foreground": {
+      "$value": "{color.cream.605}"
+    },
+    "sidebar-accent": {
+      "$value": "{color.cream.540}"
+    },
+    "sidebar-accent-foreground": {
+      "$value": "{color.cream.30}"
+    },
+    "sidebar-border": {
+      "$value": "{color.cream.505}"
+    },
+    "sidebar-ring": {
+      "$value": "{color.cream.140}"
+    },
+    "chart-1": {
+      "$value": "{color.chart.275}"
+    },
+    "chart-2": {
+      "$value": "{color.chart.335}"
+    },
+    "chart-3": {
+      "$value": "{color.chart.240}"
+    },
+    "chart-4": {
+      "$value": "{color.chart.195}"
+    },
+    "chart-5": {
+      "$value": "{color.chart.336}"
+    },
+    "nav-active": {
+      "$value": "{color.cream.140}"
+    },
+    "nav-active-foreground": {
+      "$value": "{color.cream.605}"
+    },
+    "table-header": {
+      "$value": "{color.cream.720}"
+    },
+    "table-row-alt": {
+      "$value": "{color.cream.805}"
+    },
+    "table-row-hover": {
+      "$value": "{color.cream.595}"
+    },
+    "scroll-track": {
+      "$value": "{color.cream.595}"
+    },
+    "scroll-thumb": {
+      "$value": "{color.cream.140}"
+    }
+  }
+}

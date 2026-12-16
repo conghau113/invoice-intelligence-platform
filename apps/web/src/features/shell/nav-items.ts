@@ -1,9 +1,10 @@
 // Menu = the screens of PRD §4 that appear in the sidebar. `permission` uses the names the API
 // returns from /auth/me (apps/api permissions.ts is the only place the role matrix lives).
 export interface NavItem {
-  id: 'documents' | 'upload' | 'ask' | 'insights' | 'members';
+  id: 'documents' | 'upload' | 'ask' | 'insights' | 'members' | 'appearance';
   href: string;
-  permission: string;
+  /** `null` only for personal settings that touch no data (stored in this browser). */
+  permission: string | null;
   /** Sidebar section (title in messages `Nav.groups`). */
   group: NavGroupId;
 }
@@ -17,6 +18,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'ask', href: '/ask', permission: 'qa:ask', group: 'analysis' },
   { id: 'insights', href: '/insights', permission: 'insights:read', group: 'analysis' },
   { id: 'members', href: '/settings/members', permission: 'tenant:manage', group: 'settings' },
+  { id: 'appearance', href: '/settings/appearance', permission: null, group: 'settings' },
 ];
 
 /**
@@ -24,7 +26,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
  * the call with 403 whatever the menu shows.
  */
 export const visibleNavItems = (permissions: readonly string[]): NavItem[] =>
-  NAV_ITEMS.filter((i) => permissions.includes(i.permission));
+  NAV_ITEMS.filter((i) => i.permission === null || permissions.includes(i.permission));
 
 /** The visible items under their section titles, in menu order; a section with nothing visible is left out. */
 export function groupedNavItems(

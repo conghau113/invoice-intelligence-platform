@@ -1,0 +1,177 @@
+{
+  "$description": "Deep forest, light mode. Semantic names only; every value is a reference.",
+  "theme": {
+    "$type": "color",
+    "background": {
+      "$value": "{color.forest.45}"
+    },
+    "foreground": {
+      "$value": "{color.forest.925}"
+    },
+    "card": {
+      "$value": "{color.white}"
+    },
+    "card-foreground": {
+      "$value": "{color.forest.925}"
+    },
+    "popover": {
+      "$value": "{color.white}"
+    },
+    "popover-foreground": {
+      "$value": "{color.forest.925}"
+    },
+    "primary": {
+      "$value": "{color.forest.710}"
+    },
+    "primary-foreground": {
+      "$value": "{color.white}"
+    },
+    "primary-hover": {
+      "$value": "{color.forest.755}",
+      "$description": "Primary button under the pointer: a solid colour, so the contrast gate can check it"
+    },
+    "secondary": {
+      "$value": "{color.forest.205}"
+    },
+    "secondary-foreground": {
+      "$value": "{color.forest.925}"
+    },
+    "muted": {
+      "$value": "{color.forest.155}"
+    },
+    "muted-foreground": {
+      "$value": "{color.forest.745}"
+    },
+    "accent": {
+      "$value": "{color.forest.205}"
+    },
+    "accent-foreground": {
+      "$value": "{color.forest.890}"
+    },
+    "destructive": {
+      "$value": "{color.danger.605}"
+    },
+    "destructive-foreground": {
+      "$value": "{color.white}"
+    },
+    "border": {
+      "$value": "{color.forest.240}"
+    },
+    "input": {
+      "$value": "{color.forest.710}",
+      "$description": "Input border: 3:1 against background and card"
+    },
+    "ring": {
+      "$value": "{color.forest.710}"
+    },
+    "link": {
+      "$value": "{color.forest.710}",
+      "$description": "Accent used as text: links, citations, the brand name. Primary when it reads as text (4.5:1), else darker"
+    },
+    "success": {
+      "$value": "{color.success.595}",
+      "$description": "Status groups (success, warning, info, danger, neutral) are ours; the rest follow shadcn names"
+    },
+    "success-soft": {
+      "$value": "{color.success.85}"
+    },
+    "success-soft-foreground": {
+      "$value": "{color.success.725}"
+    },
+    "warning": {
+      "$value": "{color.warning.570}"
+    },
+    "warning-soft": {
+      "$value": "{color.warning.80}"
+    },
+    "warning-soft-foreground": {
+      "$value": "{color.warning.720}"
+    },
+    "info": {
+      "$value": "{color.info.625}"
+    },
+    "info-soft": {
+      "$value": "{color.info.85}"
+    },
+    "info-soft-foreground": {
+      "$value": "{color.info.740}"
+    },
+    "danger-soft": {
+      "$value": "{color.danger.105}"
+    },
+    "danger-soft-foreground": {
+      "$value": "{color.danger.755}"
+    },
+    "neutral-soft": {
+      "$value": "{color.forest.205}"
+    },
+    "neutral-soft-foreground": {
+      "$value": "{color.forest.890}"
+    },
+    "sidebar": {
+      "$value": "{color.white}"
+    },
+    "sidebar-foreground": {
+      "$value": "{color.forest.925}"
+    },
+    "sidebar-primary": {
+      "$value": "{color.forest.710}"
+    },
+    "sidebar-primary-foreground": {
+      "$value": "{color.white}"
+    },
+    "sidebar-accent": {
+      "$value": "{color.forest.205}"
+    },
+    "sidebar-accent-foreground": {
+      "$value": "{color.forest.890}"
+    },
+    "sidebar-border": {
+      "$value": "{color.forest.240}"
+    },
+    "sidebar-ring": {
+      "$value": "{color.forest.710}"
+    },
+    "chart-1": {
+      "$value": "{color.chart.760}"
+    },
+    "chart-2": {
+      "$value": "{color.chart.540}"
+    },
+    "chart-3": {
+      "$value": "{color.chart.555}"
+    },
+    "chart-4": {
+      "$value": "{color.chart.530}"
+    },
+    "chart-5": {
+      "$value": "{color.chart.515}"
+    },
+    "nav-active": {
+      "$value": "{color.forest.710}",
+      "$description": "Active navigation item: a bright accent that stays readable (contrast pair nav-active on sidebar)"
+    },
+    "nav-active-foreground": {
+      "$value": "{color.white}"
+    },
+    "table-header": {
+      "$value": "{color.forest.155}",
+      "$description": "Data table header band (docs/ui/UI_TABLE_SPEC.md)"
+    },
+    "table-row-alt": {
+      "$value": "{color.forest.80}",
+      "$description": "Data table alternate row"
+    },
+    "table-row-hover": {
+      "$value": "{color.forest.205}",
+      "$description": "Data table row under the pointer"
+    },
+    "scroll-track": {
+      "$value": "{color.forest.205}",
+      "$description": "Track of the always-visible horizontal scrollbar strip under a table"
+    },
+    "scroll-thumb": {
+      "$value": "{color.forest.710}"
+    }
+  }
+}

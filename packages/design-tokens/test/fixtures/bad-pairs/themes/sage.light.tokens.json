@@ -1,0 +1,11 @@
+{
+  "theme": {
+    "$type": "color",
+    "foreground": {
+      "$value": "{color.sage.700}"
+    },
+    "background": {
+      "$value": "{color.sage.100}"
+    }
+  }
+}

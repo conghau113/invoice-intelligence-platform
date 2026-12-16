@@ -174,6 +174,7 @@
     "ask": "Ask",
     "insights": "Insights",
     "members": "Members",
+    "appearance": "Appearance",
     "groups": {
       "workspace": "Documents",
       "analysis": "Analysis",
@@ -609,5 +610,25 @@
     "loadError": "Could not load notifications. Please try again later.",
     "writeError": "Could not mark as read. Please try again.",
     "announce": "New notification"
+  },
+  "Appearance": {
+    "title": "Appearance",
+    "description": "Choose the colour palette and light or dark mode for the app.",
+    "paletteLegend": "Colour palette",
+    "modeLegend": "Mode",
+    "palettes": {
+      "sienna": "Burnt sienna",
+      "ochre": "Golden ochre",
+      "sage": "Sage green",
+      "forest": "Deep forest",
+      "cream": "Warm cream"
+    },
+    "modes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Follow system"
+    },
+    "systemHint": "\"Follow system\" switches with your device's light or dark setting.",
+    "savedHint": "Your choice is kept in this browser."
   }
 }

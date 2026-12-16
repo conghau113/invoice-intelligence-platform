@@ -34,7 +34,7 @@ export function CitationChip({
       title={t('openSource', { n })}
       data-testid="citation-chip"
       data-document-id={citation.documentId}
-      className={`${CHIP} bg-primary/10 text-primary hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none`}
+      className={`${CHIP} bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none`}
     >
       {n}
     </Link>

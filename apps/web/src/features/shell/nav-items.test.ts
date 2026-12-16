@@ -9,11 +9,16 @@ const ids = (p: string[]) => visibleNavItems(p).map((i) => i.id);
 
 describe('visibleNavItems', () => {
   it('viewer sees no upload and no administration', () =>
-    expect(ids(VIEWER)).toEqual(['documents', 'ask', 'insights']));
+    expect(ids(VIEWER)).toEqual(['documents', 'ask', 'insights', 'appearance']));
   it('accountant can upload but not manage members', () =>
-    expect(ids(ACCOUNTANT)).toEqual(['documents', 'upload', 'ask', 'insights']));
+    expect(ids(ACCOUNTANT)).toEqual(['documents', 'upload', 'ask', 'insights', 'appearance']));
   it('tenant admin sees everything', () => expect(ids(ADMIN)).toEqual(NAV_ITEMS.map((i) => i.id)));
-  it('no permission, no menu (deny by default)', () => expect(ids([])).toEqual([]));
+  it('no permission: only personal settings, no data screen (deny by default)', () =>
+    expect(ids([])).toEqual(['appearance']));
+  it('the only item without a permission is the browser-only appearance page', () =>
+    expect(NAV_ITEMS.filter((i) => i.permission === null).map((i) => i.id)).toEqual([
+      'appearance',
+    ]));
 });
 
 describe('groupedNavItems', () => {
@@ -22,15 +27,19 @@ describe('groupedNavItems', () => {
     expect(shape(ADMIN)).toEqual([
       ['workspace', ['documents', 'upload']],
       ['analysis', ['ask', 'insights']],
-      ['settings', ['members']],
+      ['settings', ['members', 'appearance']],
     ]);
   });
   it('leaves out a section with nothing visible', () => {
     expect(shape(VIEWER)).toEqual([
       ['workspace', ['documents']],
       ['analysis', ['ask', 'insights']],
+      ['settings', ['appearance']],
     ]);
-    expect(shape([])).toEqual([]);
+    expect(shape(['document:read'])).toEqual([
+      ['workspace', ['documents']],
+      ['settings', ['appearance']],
+    ]);
   });
   it('never invents or drops an item', () => {
     expect(groupedNavItems(ADMIN).flatMap((g) => g.items.map((i) => i.id))).toEqual(

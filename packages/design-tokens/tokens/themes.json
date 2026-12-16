@@ -1,0 +1,5 @@
+{
+  "$description": "Palettes and which one is the default (written on :root and .dark; the others on [data-palette]).",
+  "default": "sage",
+  "palettes": ["sienna", "ochre", "sage", "forest", "cream"]
+}

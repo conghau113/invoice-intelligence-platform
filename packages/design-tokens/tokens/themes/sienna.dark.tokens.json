@@ -1,0 +1,168 @@
+{
+  "$description": "Burnt sienna, dark mode. Semantic names only; every value is a reference.",
+  "theme": {
+    "$type": "color",
+    "background": {
+      "$value": "{color.sienna.920}"
+    },
+    "foreground": {
+      "$value": "{color.sienna.65}"
+    },
+    "card": {
+      "$value": "{color.sienna.860}"
+    },
+    "card-foreground": {
+      "$value": "{color.sienna.65}"
+    },
+    "popover": {
+      "$value": "{color.sienna.860}"
+    },
+    "popover-foreground": {
+      "$value": "{color.sienna.65}"
+    },
+    "primary": {
+      "$value": "{color.sienna.360}"
+    },
+    "primary-foreground": {
+      "$value": "{color.sienna.790}"
+    },
+    "primary-hover": {
+      "$value": "{color.sienna.290}"
+    },
+    "secondary": {
+      "$value": "{color.sienna.765}"
+    },
+    "secondary-foreground": {
+      "$value": "{color.sienna.65}"
+    },
+    "muted": {
+      "$value": "{color.sienna.840}"
+    },
+    "muted-foreground": {
+      "$value": "{color.sienna.230}"
+    },
+    "accent": {
+      "$value": "{color.sienna.730}"
+    },
+    "accent-foreground": {
+      "$value": "{color.sienna.105}"
+    },
+    "destructive": {
+      "$value": "{color.danger.300}"
+    },
+    "destructive-foreground": {
+      "$value": "{color.danger.945}"
+    },
+    "border": {
+      "$value": "{color.sienna.680}"
+    },
+    "input": {
+      "$value": "{color.sienna.360}"
+    },
+    "ring": {
+      "$value": "{color.sienna.360}"
+    },
+    "link": {
+      "$value": "{color.sienna.360}"
+    },
+    "success": {
+      "$value": "{color.success.255}"
+    },
+    "success-soft": {
+      "$value": "{color.success.780}"
+    },
+    "success-soft-foreground": {
+      "$value": "{color.success.100}"
+    },
+    "warning": {
+      "$value": "{color.warning.230}"
+    },
+    "warning-soft": {
+      "$value": "{color.warning.785}"
+    },
+    "warning-soft-foreground": {
+      "$value": "{color.warning.90}"
+    },
+    "info": {
+      "$value": "{color.info.275}"
+    },
+    "info-soft": {
+      "$value": "{color.info.805}"
+    },
+    "info-soft-foreground": {
+      "$value": "{color.info.95}"
+    },
+    "danger-soft": {
+      "$value": "{color.danger.820}"
+    },
+    "danger-soft-foreground": {
+      "$value": "{color.danger.120}"
+    },
+    "neutral-soft": {
+      "$value": "{color.sienna.765}"
+    },
+    "neutral-soft-foreground": {
+      "$value": "{color.sienna.105}"
+    },
+    "sidebar": {
+      "$value": "{color.sienna.860}"
+    },
+    "sidebar-foreground": {
+      "$value": "{color.sienna.65}"
+    },
+    "sidebar-primary": {
+      "$value": "{color.sienna.360}"
+    },
+    "sidebar-primary-foreground": {
+      "$value": "{color.sienna.790}"
+    },
+    "sidebar-accent": {
+      "$value": "{color.sienna.730}"
+    },
+    "sidebar-accent-foreground": {
+      "$value": "{color.sienna.105}"
+    },
+    "sidebar-border": {
+      "$value": "{color.sienna.680}"
+    },
+    "sidebar-ring": {
+      "$value": "{color.sienna.360}"
+    },
+    "chart-1": {
+      "$value": "{color.chart.275}"
+    },
+    "chart-2": {
+      "$value": "{color.chart.335}"
+    },
+    "chart-3": {
+      "$value": "{color.chart.240}"
+    },
+    "chart-4": {
+      "$value": "{color.chart.195}"
+    },
+    "chart-5": {
+      "$value": "{color.chart.336}"
+    },
+    "nav-active": {
+      "$value": "{color.sienna.360}"
+    },
+    "nav-active-foreground": {
+      "$value": "{color.sienna.790}"
+    },
+    "table-header": {
+      "$value": "{color.sienna.840}"
+    },
+    "table-row-alt": {
+      "$value": "{color.sienna.890}"
+    },
+    "table-row-hover": {
+      "$value": "{color.sienna.765}"
+    },
+    "scroll-track": {
+      "$value": "{color.sienna.765}"
+    },
+    "scroll-thumb": {
+      "$value": "{color.sienna.360}"
+    }
+  }
+}
