@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 // Synthetic XML built in memory; the nonce keeps each run's bytes new (the API dedupes by hash).
 const xml = (name: string) => ({
@@ -17,7 +18,11 @@ async function openList(page: Page, query = '') {
   await login(page, 'accountant');
   await page.goto(`/vi/documents${query}`);
   await expect(page.getByTestId('documents-screen')).toBeVisible();
-  await page.waitForLoadState('networkidle');
+  // Only the hydrated page fetches the list, so loaded means the filters listen. Choosing earlier
+  // loses the choice: React replays the event after it has put the select back to the URL's value.
+  await expect(page.getByTestId('table-panel')).toHaveAttribute('aria-busy', 'false', {
+    timeout: 30_000,
+  });
 }
 
 async function upload(page: Page, count: number) {

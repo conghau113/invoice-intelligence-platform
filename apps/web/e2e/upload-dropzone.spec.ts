@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 // Synthetic files built in memory (no temp files). A random nonce keeps every run's bytes new:
 // the API dedupes by content hash per tenant, so fixed bytes would be "duplicate" on a re-run.

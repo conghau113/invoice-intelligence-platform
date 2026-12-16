@@ -1,6 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { invoiceXml, SELLER, uploadFile } from './support/documents';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 /**
  * T5.5: the Q&A screen against the real stack (web → BFF → API → AI service with

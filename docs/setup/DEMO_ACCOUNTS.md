@@ -69,6 +69,8 @@ pnpm test:e2e   # Playwright; needs pnpm infra:up, pnpm dev:api and pnpm --filte
 
 Before the first `pnpm test:e2e` install the browser once: `pnpm --filter web exec playwright install chromium`. The e2e run stops with one message listing whichever of Keycloak, API or web is down. CI runs both (`integration` and `e2e` jobs).
 
+Before each e2e test the suite empties the API's rate limit buckets (`rl:v1:*`) in the local Redis (`REDIS_URL`, default `redis://localhost:6380`), so one test cannot use up the next one's budget; the limits themselves stay on. New specs import `test` and `expect` from `e2e/support/test.ts` (lint checks it). On the dev stack start the worker unpaced, as CI does, or uploads queue behind the free LLM quota: `LLM_PROVIDER=fake LLM_RPM=6000 LLM_TPM=100000000 pnpm dev:stack`.
+
 ## Try these
 
 - `viewer@globex.example` calls an approve endpoint: API answers 403 (`FORBIDDEN`), enforced in the backend.

@@ -1,7 +1,8 @@
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import type { APIRequestContext, Page } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { invoiceXml, uploadFile } from './support/documents';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 /**
  * T6.5: in-app notifications. Needs the worker and the AI service like upload.spec.ts; the online
