@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
 import { invoiceXml, uploadFile } from './support/documents';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 /**
  * T6.4: progress pushed over Socket.IO. Needs the worker and the AI service, like upload.spec.ts,

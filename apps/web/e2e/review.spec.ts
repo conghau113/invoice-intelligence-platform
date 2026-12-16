@@ -1,7 +1,9 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { contrastRatio } from '../src/styles/contrast';
 import { invoicePdf, invoiceXml, uploadFile } from './support/documents';
+import { changeJson } from './support/json-route';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 /**
  * T3.4: the review screen against the real stack. Like upload.spec.ts it needs the worker and the
@@ -113,14 +115,11 @@ test.describe('review screen', () => {
     await login(page, 'accountant');
     const id = await uploadAndWait(page, invoicePdf('evidence.pdf'));
     // The canned evidence text is not in the sample PDF, so point it at text that is.
-    await page.route(`**/api/documents/${id}`, async (route) => {
-      const res = await route.fetch();
-      const body = await res.json();
-      body.extraction.data.fieldMeta.total.evidence = {
-        page: 1,
-        text: 'Tong thanh toan: 687,000 VND',
+    await withExtraction(page, id, (data) => {
+      data.fieldMeta['total'] = {
+        confidence: 0.95,
+        evidence: { page: 1, text: 'Tong thanh toan: 687,000 VND' },
       };
-      await route.fulfill({ response: res, json: body });
     });
     await page.goto(`/vi/documents/${id}`, { timeout: 30_000 });
     const pdf = page.getByTestId('pdf-page');
@@ -178,11 +177,8 @@ test.describe('review screen', () => {
     await login(page, 'accountant');
     const id = await uploadAndWait(page, invoicePdf('newer.pdf'));
     let newer = false;
-    await page.route(`**/api/documents/${id}`, async (route) => {
-      const res = await route.fetch();
-      const body = await res.json();
+    await changeJson<DocumentBody>(page, `**/api/documents/${id}`, (body) => {
       if (newer) body.extraction.id = '00000000-0000-4000-8000-00000000beef';
-      await route.fulfill({ response: res, json: body });
     });
     await page.goto(`/vi/documents/${id}`, { timeout: 30_000 });
     await expect(page.getByTestId('review-screen')).toBeVisible({ timeout: 30_000 });
@@ -274,11 +270,8 @@ test.describe('review screen', () => {
     await login(page, 'accountant');
     const id = await uploadAndWait(page, invoicePdf('frozen.pdf'));
     let reopened = false;
-    await page.route(`**/api/documents/${id}`, async (route) => {
-      const res = await route.fetch();
-      const body = await res.json();
+    await changeJson<DocumentBody>(page, `**/api/documents/${id}`, (body) => {
       if (reopened) body.version = 2;
-      await route.fulfill({ response: res, json: body });
     });
     await page.goto(`/vi/documents/${id}`, { timeout: 30_000 });
     await expect(page.getByTestId('review-screen')).toBeVisible({ timeout: 30_000 });
@@ -443,13 +436,12 @@ test.describe('review screen', () => {
 
 /** Changes what the page reads for this document; the API and the database are not touched. */
 async function withExtraction(page: Page, id: string, change: (data: ExtractedData) => void) {
-  await page.route(`**/api/documents/${id}`, async (route) => {
-    const res = await route.fetch();
-    const body = await res.json();
-    change(body.extraction.data);
-    await route.fulfill({ response: res, json: body });
-  });
+  await changeJson<DocumentBody>(page, `**/api/documents/${id}`, (body) =>
+    change(body.extraction.data),
+  );
 }
+
+type DocumentBody = { version: number; extraction: { id: string; data: ExtractedData } };
 
 type ExtractedData = {
   fieldMeta: Record<

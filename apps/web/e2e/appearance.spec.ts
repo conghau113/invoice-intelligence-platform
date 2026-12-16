@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 const PALETTES = ['sienna', 'ochre', 'sage', 'forest', 'cream'] as const;
 const html = (page: Page) => page.locator('html');

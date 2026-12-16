@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
 import { FAKE_LLM_SELLER, invoicePdf, invoiceXml, SELLER, uploadFile } from './support/documents';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 /**
  * The M2 demo as a browser test: upload an invoice XML, see it move through the queue and the

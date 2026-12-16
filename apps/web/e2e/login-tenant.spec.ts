@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
 import { ACME_ID, GLOBEX_ID } from './support/accounts';
 import { login } from './support/login';
+import { expect, test } from './support/test';
 
 test.describe('sign-in shows the data of the user own tenant only', () => {
   test('acme admin sees acme and nothing of globex', async ({ page }) => {
