@@ -17,8 +17,8 @@ const UTILITY =
   '(?:bg|text|border|border-[trblxy]|ring|ring-offset|outline|fill|stroke|from|via|to|divide|decoration|accent|caret|placeholder|shadow|inset-shadow)';
 const PALETTE =
   '(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)';
-export const PALETTE_CLASS = `\\b${UTILITY}-(?:${PALETTE}-\\d{2,3}\\b|\\[(?:#|rgba?\\(|hsla?\\(|oklch\\())`;
-export const COLOUR_VALUE = '#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(|oklch\\(';
+export const PALETTE_CLASS = String.raw`\b${UTILITY}-(?:${PALETTE}-\d{2,3}\b|\[(?:#|rgba?\(|hsla?\(|oklch\())`;
+export const COLOUR_VALUE = String.raw`#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(`;
 const classMessage =
   'Use a design-token utility (bg-primary, text-muted-foreground, ...), not a Tailwind palette or arbitrary colour.';
 const styleMessage =

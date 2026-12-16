@@ -6,12 +6,15 @@
 /* `dark:` utilities: under <html class="dark">, or under <html class="system"> when the operating
  * system asks for dark (same rule as the `.system` blocks in tokens.css). `:is` keeps the
  * specificity the variant always had. */
+@custom-variant in-dark-class (&:is(.dark *));
+@custom-variant in-system-class (&:is(.system *));
+@custom-variant os-dark (@media (prefers-color-scheme: dark));
 @custom-variant dark {
-  &:is(.dark *) {
+  @variant in-dark-class {
     @slot;
   }
-  @media (prefers-color-scheme: dark) {
-    &:is(.system *) {
+  @variant os-dark {
+    @variant in-system-class {
       @slot;
     }
   }

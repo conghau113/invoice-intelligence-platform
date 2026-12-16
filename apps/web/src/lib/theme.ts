@@ -17,8 +17,8 @@ export function themeClass(theme: Theme): string | undefined {
 
 /** The header toggle flips what is on screen: from `system` it picks the opposite of the system. */
 export function nextTheme(theme: Theme, systemIsDark: boolean): Theme {
-  const shown = theme === 'system' ? (systemIsDark ? 'dark' : 'light') : theme;
-  return shown === 'dark' ? 'light' : 'dark';
+  const isDark = theme === 'system' ? systemIsDark : theme === 'dark';
+  return isDark ? 'light' : 'dark';
 }
 
 /** `secure` on https; not on http://localhost, where some browsers would drop the cookie. */

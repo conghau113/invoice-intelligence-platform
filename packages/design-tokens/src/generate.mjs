@@ -15,6 +15,21 @@ function readJson(file) {
   }
 }
 
+/** One file of themes/: its palette and mode (from the name) and its `theme` tokens. */
+function loadTheme(dir, file, palettes) {
+  const m = THEME_FILE.exec(file);
+  if (!m) throw new TokenError(`themes/${file}: name must be <palette>.<light|dark>.tokens.json`);
+  if (!palettes.includes(m[1]))
+    throw new TokenError(`themes/${file}: palette "${m[1]}" is not in themes.json`);
+  const tree = readJson(join(dir, 'themes', file));
+  const keys = Object.keys(tree).filter((k) => !k.startsWith('$'));
+  if (keys.length !== 1 || keys[0] !== 'theme')
+    throw new TokenError(`themes/${file}: the only group must be "theme"`);
+  const tokens = flatten(tree, `themes/${file}`);
+  for (const path of tokens.keys()) checkCssName(path.split('.').slice(1), `themes/${file}`, path);
+  return { palette: m[1], mode: m[2], file, tokens };
+}
+
 /**
  * Loads a token directory:
  *   themes.json                     { "default": "<palette>", "palettes": ["<palette>", ...] }
@@ -43,21 +58,7 @@ export function loadTokens(dir) {
   } catch (err) {
     throw new TokenError(`themes/: ${err.message}`);
   }
-  const themes = [];
-  for (const file of files.sort()) {
-    const m = THEME_FILE.exec(file);
-    if (!m) throw new TokenError(`themes/${file}: name must be <palette>.<light|dark>.tokens.json`);
-    if (!manifest.palettes.includes(m[1]))
-      throw new TokenError(`themes/${file}: palette "${m[1]}" is not in themes.json`);
-    const tree = readJson(join(dir, 'themes', file));
-    const keys = Object.keys(tree).filter((k) => !k.startsWith('$'));
-    if (keys.length !== 1 || keys[0] !== 'theme')
-      throw new TokenError(`themes/${file}: the only group must be "theme"`);
-    const tokens = flatten(tree, `themes/${file}`);
-    for (const path of tokens.keys())
-      checkCssName(path.split('.').slice(1), `themes/${file}`, path);
-    themes.push({ palette: m[1], mode: m[2], file, tokens });
-  }
+  const themes = files.sort().map((file) => loadTheme(dir, file, manifest.palettes));
   for (const palette of manifest.palettes) {
     for (const mode of ['light', 'dark']) {
       if (!themes.some((t) => t.palette === palette && t.mode === mode)) {
@@ -157,7 +158,11 @@ function block(selectors, entries, indent = '') {
   return `${indent}${selector} {\n${lines.join('\n')}\n${indent}}\n`;
 }
 
-const byName = (a, b) => (a.palette < b.palette ? -1 : a.palette > b.palette ? 1 : 0);
+// Plain code-unit order, so the output does not depend on the machine's locale.
+function byName(a, b) {
+  if (a.palette === b.palette) return 0;
+  return a.palette < b.palette ? -1 : 1;
+}
 
 /**
  * The web's stylesheet: variables per palette and mode, then the Tailwind colour mapping.
@@ -213,10 +218,10 @@ export function renderWebCss({ manifest, layout, themes }) {
       dark.map((t) => block(selector(t, 'system'), themeEntries(t, false), '  ')).join('\n') +
       '}\n',
   );
-  const names = themeEntries(light[0]).map(([n]) => n);
+  const mapping = themeEntries(light[0]).map(([n]) => `  --color-${n}: var(--${n});`);
   parts.push(
     '/* Tailwind utilities (bg-primary, text-muted-foreground, ...) read the variables above. */\n' +
-      `@theme inline {\n${names.map((n) => `  --color-${n}: var(--${n});`).join('\n')}\n}\n`,
+      `@theme inline {\n${mapping.join('\n')}\n}\n`,
   );
   return parts.join('\n');
 }
